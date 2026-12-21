@@ -9,3 +9,4 @@ psycopg[binary]
 pyjwt[crypto]
 httpx
 python-multipart
+tzdata

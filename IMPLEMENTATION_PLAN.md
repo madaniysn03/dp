@@ -1,6 +1,6 @@
 # COD Profit Tracker — Plan de réalisation (MVP P0)
 
-Statut : **étape 1 livrée — étape 2 (moteur de calcul) à suivre**
+Statut : **étapes 1–2 livrées — étape 3 (imports) à suivre**
 Date : 21 décembre 2026
 Source : cahier des charges v1.0 du 21/12/2026
 
@@ -54,7 +54,7 @@ Chaque étape se termine par : tests exécutés, vérification desktop/mobile si
 - Next.js squelette, design tokens (palette #F6F8FA / #172033 / #177C85, Inter, chiffres tabulaires).
 - **Validation** : `docker compose up` démarre, migration reproductible, test d'isolation minimal.
 
-### Étape 2 — Moteur de calcul
+### Étape 2 — Moteur de calcul ✅
 - `domain/profitability` : statuts, revenus, coûts consommés, contribution, complétude, allocation au prorata (plus grands restes, départage par ID de ligne), indicateurs, simulateur seuil.
 - `domain/reconciliation` : attendu COD, allocations, soldes, états.
 - Tous les tests unitaires §13.1, dont le cas de référence 100 commandes → 3 680,00 DH.
@@ -102,6 +102,7 @@ XLSX, connecteurs API (Shopify, YouCan, Meta, TikTok, transporteurs), invitation
 |---|---|---|
 | 2026-12-21 | Inspection + plan | Dossier vide ; Docker arrêté ; plan rédigé, décisions D1–D6 en attente |
 | 2026-12-21 | Étape 1 | Voir détail ci-dessous |
+| 2026-12-21 | Étape 2 | Moteur pur + 54 tests de domaine ; voir détail ci-dessous |
 
 ### Étape 1 — détail
 
@@ -125,3 +126,23 @@ Limites connues à ce stade :
 - Réinitialisation de mot de passe : pas de SMTP en local ; procédure exploitant à fournir (commande CLI) à l'étape 6.
 - La page `/` est provisoire ; la landing commerciale arrive à l'étape 6.
 - Pas encore de rate limiting (étape 6/7) ni de conteneur pour l'API et le web (exécution native en local).
+
+### Étape 2 — détail
+
+Livré (`apps/api/app/domain`, sans I/O) :
+- `money.py` : Decimal, ROUND_HALF_UP, inconnu ≠ 0, ratios à 4 décimales, division par zéro → None.
+- `period.py` : bornes inclusives et jour local Africa/Casablanca, décalage lu dans la base tz.
+- `profitability/order.py` : CA potentiel et réalisé, coût produit consommé, frais par statut, contribution, complétude, anomalies.
+- `profitability/allocation.py` et `lines.py` : répartition au centime par plus grands restes, déterministe.
+- `profitability/summary.py` : agrégats boutique (§6.6), produits avec réconciliation, série quotidienne, segment sans publicité.
+- `profitability/simulator.py` : seuil de rentabilité indicatif.
+- `reconciliation/cod.py` : attendu, solde, états, contrôle des allocations.
+- `docs/business-rules.md` et `fixtures/expected/reference_100_orders.json`.
+
+Vérifié : 81 tests pytest (54 de domaine dont le cas des 100 commandes au centime, et tous les cas §13.1).
+
+Décisions prises (à valider avec les pilotes) :
+- **Applicabilité des frais par statut** : un frais non renseigné vaut 0 si le statut ne permet pas qu'il ait été engagé, et reste inconnu sinon. Voir `docs/business-rules.md` §4.
+- **Remboursement des commandes livrées** : un remboursement absent rend le CA incomplet, comme l'exige le CDC. L'assistant d'import (étape 3) proposera une option **explicite et visible** « aucun remboursement si la colonne est vide », sans l'activer à l'insu de l'utilisateur.
+
+Constat : la base tz du système (2026f) donne pour Africa/Casablanca UTC+0 en décembre 2026 et UTC+1 au printemps. Aucun décalage n'est codé en dur ; le paquet `tzdata` est ajouté en secours pour les serveurs.

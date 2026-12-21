@@ -1,0 +1,24 @@
+{
+  "_description": "Cas de référence contractuel (CDC §6.8) — données synthétiques. 100 commandes de 249 DH : 70 DELIVERED sans remboursement, 30 REFUSED entièrement revendables ; coût produit 80 ; aller 30 (×100) ; supplément refus 10 (×30) ; emballage 5 (×100) ; commission 5 (×70 livrées) ; publicité 4000 confirmée complète ; autres coûts 0 confirmés.",
+  "expected": {
+    "potential_revenue": "24900.00",
+    "realized_revenue": "17430.00",
+    "product_cost": "5600.00",
+    "outbound_fee": "3000.00",
+    "return_fee": "300.00",
+    "packaging_fee": "500.00",
+    "commission": "350.00",
+    "direct_costs": "9750.00",
+    "contribution_before_ads": "7680.00",
+    "ad_spend": "4000.00",
+    "contribution_after_ads": "3680.00",
+    "contribution_rate": "0.2111",
+    "delivery_rate_closed": "0.7000",
+    "revenue_to_ad_ratio": "4.3575"
+  },
+  "display": {
+    "contribution_rate": "21,11 %",
+    "delivery_rate_closed": "70 %",
+    "revenue_to_ad_ratio": "4,36×"
+  }
+}
