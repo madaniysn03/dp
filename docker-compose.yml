@@ -1,0 +1,67 @@
+# Environnement local de développement. Aucun service externe payant.
+# Démarrage :  docker compose up -d
+name: cod-profit-tracker
+
+services:
+  db:
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?définir dans .env}
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?définir dans .env}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?définir dans .env}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?définir dans .env}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cod"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Supabase Auth (GoTrue) seul : mêmes API et JWT que Supabase en production.
+  auth:
+    image: supabase/gotrue:v2.199.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      PORT: 9999
+      API_EXTERNAL_URL: http://localhost:9999
+      GOTRUE_SITE_URL: http://localhost:3000
+      GOTRUE_URI_ALLOW_LIST: http://localhost:3000
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_NAMESPACE: auth
+      DATABASE_URL: postgres://supabase_auth_admin:${AUTH_DB_PASSWORD}@db:5432/authdb?search_path=auth&sslmode=disable
+      GOTRUE_JWT_SECRET: ${AUTH_JWT_SECRET:?définir dans .env}
+      GOTRUE_JWT_ISSUER: http://localhost:9999
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      # Comptes pilotes créés uniquement par l'exploitant (décision D2)
+      GOTRUE_DISABLE_SIGNUP: "true"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+      GOTRUE_PASSWORD_MIN_LENGTH: 10
+      GOTRUE_RATE_LIMIT_TOKEN_REFRESH: 150
+      GOTRUE_SECURITY_REFRESH_TOKEN_ROTATION_ENABLED: "true"
+      GOTRUE_LOG_LEVEL: info
+    ports:
+      - "127.0.0.1:9999:9999"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9999/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

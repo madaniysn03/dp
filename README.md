@@ -1,0 +1,76 @@
+# COD Profit Tracker
+
+Outil de pilotage de la rentabilité COD (paiement à la livraison) pour e-commerçants marocains.
+**Statut : MVP en construction — étape 1 (fondations) livrée.** Voir [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+
+## Architecture
+
+| Dossier | Rôle |
+|---|---|
+| `apps/api` | FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL. Règles métier pures dans `app/domain` |
+| `apps/web` | Next.js 16 (App Router) · TypeScript · Tailwind v4 |
+| `infra/postgres` | Initialisation des rôles et bases locales |
+| `fixtures/` | Modèles CSV, jeux de démonstration synthétiques, résultats attendus |
+| `docs/` | Règles de calcul, API, imports, déploiement, confidentialité |
+
+- **Auth** : Supabase Auth (GoTrue). En local, seul le conteneur GoTrue tourne. L'API vérifie la signature, l'expiration, l'émetteur et l'audience de chaque JWT.
+- **Isolation** : l'API utilise le rôle PostgreSQL `cod_app` (sans droits DDL) soumis à la RLS. Chaque requête est limitée à la boutique dont l'utilisateur est membre. Les clés étrangères composites empêchent toute référence entre boutiques.
+- **Montants** : `NUMERIC(16,2)` en base, `Decimal` en Python, chaînes décimales dans l'API. Inconnu = `null`, jamais 0.
+
+## Prérequis
+
+- Docker Desktop (démarré)
+- Python 3.12 (`python3.12`)
+- Node.js 22 (voir `.nvmrc`)
+
+## Installation locale
+
+```bash
+cp .env.example .env        # puis remplacer chaque valeur change-me (voir commentaires)
+docker compose up -d        # PostgreSQL 17 + Supabase Auth (GoTrue)
+```
+
+API :
+
+```bash
+cd apps/api
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.lock
+.venv/bin/alembic upgrade head
+.venv/bin/uvicorn app.main:app --port 8000 --reload
+```
+
+Web :
+
+```bash
+cd apps/web
+cp .env.example .env.local
+npm ci
+npm run dev                  # http://localhost:3000
+```
+
+Documentation OpenAPI interactive (hors production) : http://localhost:8000/docs
+
+## Créer un compte pilote
+
+L'inscription publique est désactivée. L'exploitant crée chaque compte (mot de passe saisi masqué) :
+
+```bash
+cd apps/api && .venv/bin/python -m app.cli create-pilot-user --email pilote@exemple.ma
+```
+
+En production Supabase : définir `AUTH_ADMIN_URL=https://<projet>.supabase.co/auth/v1` et `AUTH_SERVICE_ROLE_KEY` (clé secrète, uniquement sur le poste de l'exploitant).
+
+## Tests
+
+```bash
+cd apps/api && .venv/bin/pytest      # base cod_test du conteneur, rôle applicatif + RLS
+cd apps/web && npm test && npm run lint && npm run typecheck
+```
+
+Les tests API recréent le schéma de `cod_test` (downgrade/upgrade Alembic) et vident les tables après chaque test.
+Le test `live_auth` utilise le vrai GoTrue local ; il est ignoré si le service est arrêté.
+
+## Limites actuelles
+
+Voir la section « Journal » et « Limites connues » de [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).

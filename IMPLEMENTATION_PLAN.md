@@ -1,0 +1,127 @@
+# COD Profit Tracker — Plan de réalisation (MVP P0)
+
+Statut : **étape 1 livrée — étape 2 (moteur de calcul) à suivre**
+Date : 21 décembre 2026
+Source : cahier des charges v1.0 du 21/12/2026
+
+## 1. État initial constaté
+
+| Élément | Constat |
+|---|---|
+| Dépôt | Dossier `dp/` vide, pas de dépôt Git |
+| Node.js | v20.13.1, npm 10.5 (pnpm via corepack non initialisé) |
+| Python | 3.14.6 (pip 26), pas de `uv` |
+| Docker | 29.1 installé, **démon arrêté** |
+| PostgreSQL | Non installé localement (`psql` absent) |
+| Supabase CLI | Absent |
+
+Conséquence : PostgreSQL et l'authentification locale passeront par Docker (démon à démarrer).
+
+## 2. Décisions d'architecture (proposées)
+
+1. **Monorepo simple** `apps/web` (Next.js App Router, TypeScript, Tailwind, composants accessibles style shadcn/ui, Recharts, Lucide) + `apps/api` (FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, psycopg 3). Pas de microservices, pas de Redis/Celery, pas d'IA.
+2. **Moteur de calcul pur** dans `apps/api/app/domain/profitability` : fonctions sans I/O, `Decimal` partout, `ROUND_HALF_UP` au centime, `None` = inconnu (jamais converti en 0). Le frontend n'effectue aucun calcul financier : il affiche les chaînes décimales de l'API.
+3. **PostgreSQL** `NUMERIC(16,2)` pour les montants, UUID, timestamps UTC, regroupement par jour en `Africa/Casablanca`. KPI calculés à la demande depuis les données canoniques (pas de table d'agrégats).
+4. **Auth** : JWT vérifiés côté API (signature, issuer, audience, expiration) + contrôle d'appartenance workspace/boutique à chaque requête. Fournisseur : Supabase Auth (voir décision D1). Pas de bypass utilisable en production.
+5. **Isolation tenant** : chaque requête repository filtre par `store_id` issu de l'appartenance vérifiée ; tests négatifs cross-tenant sur toutes les familles de ressources. RLS Postgres en complément avec un rôle applicatif minimal (voir D3).
+6. **Imports** : CSV UTF-8/BOM, `,` ou `;`, mapping guidé, brouillon d'import tokenisé et expirant, commit transactionnel par lot/groupe, idempotence par clés métier + checksum. Fichier brut supprimé après aperçu/commit. Traitement synchrone par lots ; job asynchrone persistant simple (table + thread worker) uniquement si les mesures montrent que 10 000 lignes dépassent ~60 s.
+7. **Démo publique** : boutique `is_demo` figée, servie en lecture seule par `/public/demo/*`, chargée par un script de seed depuis `fixtures/demo`. Espace démo privé par utilisateur (onboarding) distinct et réinitialisable.
+8. **Leads** : table minimale, validation serveur, rate limiting en mémoire par IP (suffisant pour une instance unique, limite documentée), pas d'envoi d'email simulé.
+9. **Exports** : CSV avec neutralisation des formules (`=`, `+`, `-`, `@`, tab, CR) sur les cellules texte uniquement.
+10. **Tests** : Pytest (unitaires moteur + intégration sur Postgres Docker), Vitest pour utilitaires front, Playwright pour les 10 parcours E2E.
+
+## 3. Points de décision (validés le 21/12/2026 : options par défaut D1–D6)
+
+| # | Question | Option proposée par défaut | Impact |
+|---|---|---|---|
+| D1 | Auth en local : Supabase CLI local (Docker, ~10 conteneurs) ou GoTrue seul dans docker-compose ? | **GoTrue (image Supabase Auth) seul dans docker-compose** : même API et mêmes JWT que Supabase en production, beaucoup plus léger. En production : projet Supabase. | Sécurité, simplicité locale |
+| D2 | Comptes pilotes : création par l'exploitant uniquement (inscription publique désactivée) ? | **Oui** : script `create-pilot-user` + inscription désactivée | Accès contrôlé |
+| D3 | RLS Postgres dès P0 ? | **Rôle DB applicatif sans superuser + filtrage systématique côté repositories + tests négatifs** ; RLS activée sur les tables métier avec `SET LOCAL app.store_id` par transaction | Sécurité, complexité modérée |
+| D4 | Python 3.14 local vs 3.12 en production (Render) | **Python 3.12** (venv local `python3.12`), code compatible 3.12+ | Reproductibilité |
+| D7 | Node 20 local | **Node 22** requis (`@supabase/auth-js` ≥ 2.121 exige Node 22) ; `.nvmrc` = 22 | Outillage |
+| D5 | Démarrer le démon Docker | Nécessaire pour Postgres et l'auth locale | Bloquant pour l'intégration |
+| D6 | Déploiement (Vercel / Render / Supabase) | **Non activé** : configs et guide préparés, aucun compte créé, aucune dépense | Coûts |
+
+## 4. Étapes de réalisation
+
+Chaque étape se termine par : tests exécutés, vérification desktop/mobile si UI, mise à jour de ce fichier.
+
+### Étape 1 — Fondations ✅
+- Init Git, `.gitignore`, `.env.example`, `docker-compose.yml` (postgres, auth, api, web).
+- FastAPI squelette, config, logs structurés avec request_id, erreurs structurées, health check.
+- Modèle de données complet (§8 du CDC) + migration Alembic initiale, contraintes CHECK, index.
+- Vérification JWT + dépendance `current_member(store_id)`.
+- Next.js squelette, design tokens (palette #F6F8FA / #172033 / #177C85, Inter, chiffres tabulaires).
+- **Validation** : `docker compose up` démarre, migration reproductible, test d'isolation minimal.
+
+### Étape 2 — Moteur de calcul
+- `domain/profitability` : statuts, revenus, coûts consommés, contribution, complétude, allocation au prorata (plus grands restes, départage par ID de ligne), indicateurs, simulateur seuil.
+- `domain/reconciliation` : attendu COD, allocations, soldes, états.
+- Tous les tests unitaires §13.1, dont le cas de référence 100 commandes → 3 680,00 DH.
+- **Validation** : 100 % des cas contractuels au centime.
+
+### Étape 3 — Imports
+- Parsing CSV (encodage, séparateur, virgule décimale), mapping guidé, exclusion PII, dictionnaire de statuts.
+- Commandes multi-lignes, catalogue/coûts, livraison, publicité, versements, allocations.
+- Aperçu → commit transactionnel, idempotence, événements périmés, corrections manuelles protégées, rapport d'erreurs CSV.
+- Modèles CSV dans `fixtures/csv_templates`, jeux de test et résultats attendus dans `fixtures/expected`.
+- **Validation** : tests d'intégration §13.2 (import, réimport, conflits, limites).
+
+### Étape 4 — API et UI cœur
+- Endpoints dashboard, commandes, produits (dont apply-cost aperçu/confirmation), paramètres.
+- Écrans : layout (sidebar, header période/état des données), dashboard, commandes + détail, produits + détail, assistant d'import.
+- États chargement/vide/erreur/incomplet, filtres dans l'URL.
+- **Validation** : valeurs du dashboard = valeurs moteur, rendu 360/768/1280/1440.
+
+### Étape 5 — Opérations
+- Publicité (CRUD, couverture confirmée), livraison (KPI transporteurs, file de résolution), versements (allocations, soldes), rapports et exports CSV, page rapport imprimable.
+- **Validation** : versement reçu → contribution inchangée ; pas de double compte.
+
+### Étape 6 — Commercial
+- Landing, démo publique lecture seule, formulaire lead, login, onboarding (démo isolée / données réelles + checklist), paramètres, suppression de boutique.
+
+### Étape 7 — Durcissement
+- Playwright (10 parcours), accessibilité (clavier, focus, contrastes), sécurité (CORS, rate limits, tailles, CSV injection), mesure de performance (10 000 commandes), documentation (`README`, `docs/*`, guides démo et premier client, rapport de tests, guide de déploiement).
+
+## 5. Hypothèses retenues (option la plus simple)
+
+- Une boutique active par espace ; rôle OWNER seul exposé dans l'UI.
+- Cohorte = date de création source de la commande ; KPI = état courant.
+- Frais transporteur combinés aller+retour : rangés dans `outbound_fee`, `return_fee = 0` explicitement, convention affichée au mapping.
+- Clé de ligne dérivée pour une commande mono-ligne sans line_id : `{order_id}:1` ; multi-lignes sans line_id stable → rejet.
+- Délai par défaut des colis non clôturés : 10 jours (paramétrable).
+- Tarifs pilote (490 / 990 DH) uniquement dans le contenu de la landing, jamais dans la logique d'accès.
+
+## 6. Hors périmètre P0 (rappel)
+
+XLSX, connecteurs API (Shopify, YouCan, Meta, TikTok, transporteurs), invitations/rôles, multi-boutiques, PDF stylé, checkout/abonnement, IA, AR/EN, multi-devises, dark mode.
+
+## 7. Journal
+
+| Date | Étape | Résultat |
+|---|---|---|
+| 2026-12-21 | Inspection + plan | Dossier vide ; Docker arrêté ; plan rédigé, décisions D1–D6 en attente |
+| 2026-12-21 | Étape 1 | Voir détail ci-dessous |
+
+### Étape 1 — détail
+
+Livré :
+- Git, `.gitignore`, `.env.example`, `docker-compose.yml` (PostgreSQL 17.12, GoTrue v2.199.0, inscription publique désactivée).
+- Rôles DB : `cod_owner` (migrations), `cod_app` (runtime, DML seul, NOBYPASSRLS), bases `cod`, `cod_test`, `authdb`.
+- 19 tables (§8) avec contraintes CHECK, clés métier uniques (dont `NULLS NOT DISTINCT` pour ad_spend), clés étrangères composites (parent_id, store_id) sur toutes les tables enfants.
+- Migration RLS : politiques par boutique courante + appartenance ; démo publique lecture seule ; leads en écriture seule.
+- API FastAPI : config validée, logs JSON avec request_id sans query string, erreurs structurées, health checks, vérification JWT HS256 + JWKS (ES256/RS256), `/me`, `GET/POST /stores`, `GET /stores/{id}`.
+- CLI exploitant `create-pilot-user`.
+- Web Next.js 16 : design tokens, connexion réelle, garde de session, shell responsive (sidebar + tiroir mobile), création de boutique, formatage MAD sans flottant (ROUND_HALF_UP).
+
+Vérifié :
+- `alembic upgrade → downgrade base → upgrade` reproductible ; `alembic check` sans dérive.
+- Pytest : 27 tests (JWT expiré / mauvaise signature / alg none / mauvais aud, iss, rôle ; en-tête d'identité ignoré ; 404 inter-espaces ; RLS lecture, écriture, insertion, absence de contexte ; impossibilité de rejoindre un espace tiers ; DDL refusé ; leads illisibles ; démo publique non modifiable ; FK composite inter-boutiques ; contraintes monétaires ; parcours réel GoTrue).
+- Vitest : 6 tests de formatage. ESLint et `tsc` propres.
+- Navigateur : mauvais mot de passe refusé, connexion, validation du formulaire, création de boutique, rechargement avec session persistée ; 1280 px et 360 px sans débordement horizontal.
+
+Limites connues à ce stade :
+- Session stockée dans le localStorage (jeton Bearer, pas de cookie donc pas de CSRF) : exposée en cas de XSS. Mitigation prévue : CSP stricte à l'étape 7.
+- Réinitialisation de mot de passe : pas de SMTP en local ; procédure exploitant à fournir (commande CLI) à l'étape 6.
+- La page `/` est provisoire ; la landing commerciale arrive à l'étape 6.
+- Pas encore de rate limiting (étape 6/7) ni de conteneur pour l'API et le web (exécution native en local).
