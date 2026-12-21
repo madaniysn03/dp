@@ -1,0 +1,3 @@
+order_id;tracking_id;carrier;status;event_date;outbound_fee;return_fee;delivered_at;collected_amount;withheld_fees;goods_recovered
+CMD-1001;TRK0001;Transporteur A;Livrée;2026-12-03 16:00;30,00;0;2026-12-03 16:00;249,00;35,00;
+CMD-1002;TRK0002;Transporteur A;Refusée;2026-12-04 12:00;30,00;10,00;;;10,00;oui

@@ -68,3 +68,16 @@ def test_valid_token_me(client, auth_header):
     assert r.status_code == 200
     assert r.json()["user_id"] == str(uid)
     assert r.json()["stores"] == []
+
+
+def test_csv_injection_neutralized():
+    from decimal import Decimal
+
+    from app.core.csv_export import safe_cell, to_csv
+
+    assert safe_cell("=HYPERLINK(\"x\")") == "'=HYPERLINK(\"x\")"
+    assert safe_cell("+33") == "'+33" and safe_cell("@SUM") == "'@SUM" and safe_cell("\tx") == "'\tx"
+    assert safe_cell("-cmd") == "'-cmd"
+    assert safe_cell(Decimal("-125.00")) == "-125.00" and safe_cell(-3) == "-3"
+    assert safe_cell(None) == "" and safe_cell("ok") == "ok"
+    assert to_csv(["a"], [["=1+1"]]).splitlines()[1] == "'=1+1"

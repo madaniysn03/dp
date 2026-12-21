@@ -1,6 +1,6 @@
 # COD Profit Tracker — Plan de réalisation (MVP P0)
 
-Statut : **étapes 1–2 livrées — étape 3 (imports) à suivre**
+Statut : **étapes 1–3 livrées — étape 4 (API et UI cœur) à suivre**
 Date : 21 décembre 2026
 Source : cahier des charges v1.0 du 21/12/2026
 
@@ -103,6 +103,7 @@ XLSX, connecteurs API (Shopify, YouCan, Meta, TikTok, transporteurs), invitation
 | 2026-12-21 | Inspection + plan | Dossier vide ; Docker arrêté ; plan rédigé, décisions D1–D6 en attente |
 | 2026-12-21 | Étape 1 | Voir détail ci-dessous |
 | 2026-12-21 | Étape 2 | Moteur pur + 54 tests de domaine ; voir détail ci-dessous |
+| 2026-12-21 | Étape 3 | Imports CSV des 6 types, aperçu/validation idempotents, assistant web ; 102 tests |
 
 ### Étape 1 — détail
 
@@ -146,3 +147,23 @@ Décisions prises (à valider avec les pilotes) :
 - **Remboursement des commandes livrées** : un remboursement absent rend le CA incomplet, comme l'exige le CDC. L'assistant d'import (étape 3) proposera une option **explicite et visible** « aucun remboursement si la colonne est vide », sans l'activer à l'insu de l'utilisateur.
 
 Constat : la base tz du système (2026f) donne pour Africa/Casablanca UTC+0 en décembre 2026 et UTC+1 au printemps. Aucun décalage n'est codé en dur ; le paquet `tzdata` est ajouté en secours pour les serveurs.
+
+### Étape 3 — détail
+
+Livré :
+- `app/domain/imports/` (pur) : lecture CSV (UTF-8/BOM, Windows-1252/ISO-8859-1 sur choix explicite, `;` ou `,`, 20 Mo / 50 000 lignes, fichiers binaires refusés), valeurs (montants MAD, virgule décimale sur option, autres devises refusées, dates ISO ou JJ/MM/AAAA — jamais MM/JJ), dictionnaire de statuts sans ambiguïté (« retourné » volontairement non associé), mapping guidé avec refus des colonnes personnelles, normalisation des 6 types par entité (une ligne invalide rejette toute la commande, jamais d'import partiel d'une commande).
+- `app/services/imports/` : brouillon stocké sans PII (`import_staged_groups`, expiration 1 h), aperçu (créations / mises à jour / inchangés / rejets / avertissements), validation transactionnelle, idempotence par clés métier, événements de statut périmés ignorés, conflits de statut sans date signalés, corrections manuelles protégées (remplacement sur option explicite), cellule vide ou colonne absente ≠ effacement, invalidation des couvertures publicitaires confirmées, contrôle des allocations sous verrou.
+- API : `analyze`, `preview`, `commit`, `cancel`, historique, détail, `errors.csv` (protégé contre l'injection de formules), modèles `GET /import-templates/{type}.csv` (`fixtures/csv_templates`).
+- Web : page `/app/imports` — assistant en 4 étapes (fichier, colonnes, aperçu avec association des statuts inconnus et import partiel explicite, résultat) et historique avec rapport d'erreurs.
+- `docs/import-guide.md`.
+
+Vérifié :
+- Pytest : 102 tests (dont 19 d'intégration import : parcours complet avec les modèles, réimport à l'identique sans aucun changement, frais de niveau commande comptés une fois en multi-lignes, événement périmé, conflit de statut, colonne manquante, correction manuelle, erreurs bloquantes et import partiel, encodages, virgule décimale, PII, fichiers invalides et trop gros, livraison introuvable/ambiguë, frais combinés, chevauchement publicité, versements en double, allocation excédentaire, accès inter-boutiques, brouillon expiré, staging sans colonnes non associées).
+- Performance locale : 10 000 commandes importées en 5,7 s, réimport à l'identique en 7,5 s.
+- Navigateur : import du modèle « commandes » de bout en bout ; 1280 px et 375 px sans débordement horizontal.
+
+Limites connues :
+- Option « aucun remboursement si la colonne est vide » : reportée à l'étape 4 sous forme de **paramètre de boutique explicite** (appliqué au calcul, pas à l'import) ; d'ici là, un remboursement vide reste inconnu.
+- Livraisons/retours partiels non pris en charge (signalés `PARTIAL_FULFILLMENT_UNSUPPORTED`).
+- Les coûts produits ne sont pas appliqués rétroactivement (avertissement `COST_NOT_RETROACTIVE`) ; l'application rétroactive avec aperçu arrive à l'étape 4.
+- Le fichier est relu à l'étape d'analyse puis à l'aperçu ; la validation n'utilise que le brouillon serveur. Pas de limitation de débit sur les imports avant l'étape 7.

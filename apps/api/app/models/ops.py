@@ -34,6 +34,26 @@ class ImportBatch(UUIDPk, Base):
     )
 
 
+class ImportStagedGroup(UUIDPk, Base):
+    """Groupe normalisé (sans PII, colonnes mappées uniquement) en attente de validation.
+
+    Supprimé à la validation ou à l'expiration du brouillon. Le fichier brut n'est jamais stocké.
+    """
+
+    __tablename__ = "import_staged_groups"
+    store_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("stores.id", ondelete="CASCADE"))
+    batch_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("import_batches.id", ondelete="CASCADE"))
+    position: Mapped[int] = mapped_column(Integer)
+    group_key: Mapped[str] = mapped_column(String(300))
+    line_indexes: Mapped[list] = mapped_column(JSONB)
+    payload: Mapped[dict] = mapped_column(JSONB)
+
+    __table_args__ = (
+        UniqueConstraint("batch_id", "group_key"),
+        Index("ix_import_staged_groups_batch", "batch_id", "position"),
+    )
+
+
 class ImportErrorRow(UUIDPk, Base):
     __tablename__ = "import_errors"
     store_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("stores.id", ondelete="CASCADE"))
@@ -42,6 +62,8 @@ class ImportErrorRow(UUIDPk, Base):
     line_index: Mapped[int | None] = mapped_column(Integer)
     severity: Mapped[str] = mapped_column(String(8), default="ERROR", server_default="ERROR")
     error_code: Mapped[str] = mapped_column(String(48))
+    # PARSE = détecté à la lecture du fichier ; PLAN = détecté au rapprochement avec la base
+    stage: Mapped[str] = mapped_column(String(8), default="PARSE", server_default="PARSE")
     field_name: Mapped[str | None] = mapped_column(String(80))
     # Message sûr, sans valeur brute ni PII.
     safe_message: Mapped[str] = mapped_column(String(500))

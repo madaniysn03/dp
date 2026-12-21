@@ -1,0 +1,5 @@
+source;order_id;order_line_id;created_at;status;status_date;sku;product_name;quantity;unit_sale_price;line_discount;order_discount;shipping_charge;refund_amount;channel;campaign;tracking_id;carrier
+boutique;CMD-1001;1;2026-12-01 10:15;Livrée;2026-12-03 16:00;TSHIRT-NOIR-M;T-shirt noir M;1;249,00;0;0;0;0;Meta;noel-2026;TRK0001;Transporteur A
+boutique;CMD-1002;1;2026-12-01 11:40;Refusée;2026-12-04 12:00;TSHIRT-NOIR-M;T-shirt noir M;1;249,00;0;0;0;;Meta;noel-2026;TRK0002;Transporteur A
+boutique;CMD-1003;1;2026-12-02 09:05;Expédiée;;CASQUETTE-BEIGE;Casquette beige;2;120,00;20,00;10,00;25,00;;TikTok;hiver;TRK0003;Transporteur B
+boutique;CMD-1003;2;2026-12-02 09:05;Expédiée;;TSHIRT-NOIR-M;T-shirt noir M;1;249,00;0;10,00;25,00;;TikTok;hiver;TRK0003;Transporteur B

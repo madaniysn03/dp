@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { FileUp, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,7 +9,10 @@ import { Brand } from "@/components/app/brand";
 import { useAuth } from "@/components/app/auth-provider";
 
 /** Navigation : seules les sections réellement livrées sont listées (pas de lien inerte). */
-const NAV = [{ href: "/app", label: "Vue d'ensemble", icon: LayoutDashboard }];
+const NAV = [
+  { href: "/app", label: "Vue d'ensemble", icon: LayoutDashboard },
+  { href: "/app/imports", label: "Imports", icon: FileUp },
+];
 
 export function AppShell({ email, storeName, children }: { email: string | null; storeName?: string; children: React.ReactNode }) {
   const pathname = usePathname();
