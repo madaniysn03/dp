@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { api, ApiError } from "@/lib/api";
-import { formatDateFr, formatMoney } from "@/lib/format";
+import { DashboardView } from "@/features/dashboard/dashboard-view";
 
 export function OverviewView() {
   const { me, reload } = useMe();
@@ -55,30 +55,5 @@ export function OverviewView() {
     );
   }
 
-  const s = store.settings;
-  return (
-    <div className="mx-auto max-w-5xl">
-      <h1 className="text-xl font-semibold">{store.name}</h1>
-      <p className="mt-1 text-sm text-ink-muted">
-        Boutique créée le {formatDateFr(store.created_at, store.timezone)} · {store.currency} · {store.timezone}
-      </p>
-      <Card className="mt-6 p-6">
-        <h2 className="text-sm font-semibold">Tarifs par défaut</h2>
-        <p className="mt-1 text-xs text-ink-muted">Un tarif non renseigné laisse le coût inconnu : il n&apos;est jamais compté comme zéro.</p>
-        <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Transport aller", s.default_outbound_fee],
-            ["Supplément retour / refus", s.default_return_fee],
-            ["Emballage", s.default_packaging_fee],
-            ["Commission fixe", s.default_commission],
-          ].map(([label, v]) => (
-            <div key={label}>
-              <dt className="text-xs text-ink-muted">{label}</dt>
-              <dd className="tabular mt-1 text-sm font-medium">{v === null ? "Non renseigné" : formatMoney(v)}</dd>
-            </div>
-          ))}
-        </dl>
-      </Card>
-    </div>
-  );
+  return <DashboardView store={store} />;
 }

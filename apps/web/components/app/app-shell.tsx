@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { FileUp, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { FileUp, LayoutDashboard, LogOut, Menu, Package, Settings, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -11,7 +11,10 @@ import { useAuth } from "@/components/app/auth-provider";
 /** Navigation : seules les sections réellement livrées sont listées (pas de lien inerte). */
 const NAV = [
   { href: "/app", label: "Vue d'ensemble", icon: LayoutDashboard },
+  { href: "/app/orders", label: "Commandes", icon: ShoppingBag },
+  { href: "/app/products", label: "Produits", icon: Package },
   { href: "/app/imports", label: "Imports", icon: FileUp },
+  { href: "/app/settings", label: "Paramètres", icon: Settings },
 ];
 
 export function AppShell({ email, storeName, children }: { email: string | null; storeName?: string; children: React.ReactNode }) {
@@ -23,7 +26,7 @@ export function AppShell({ email, storeName, children }: { email: string | null;
   const nav = (
     <nav aria-label="Navigation principale" className="flex flex-1 flex-col gap-1 p-3">
       {NAV.map(({ href, label, icon: Icon }) => {
-        const active = pathname === href;
+        const active = pathname === href || (href !== "/app" && pathname.startsWith(`${href}/`));
         return (
           <Link
             key={href}

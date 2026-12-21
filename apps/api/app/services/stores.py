@@ -9,7 +9,7 @@ from app.core.security import AuthUser
 from app.db.session import set_tenant
 from app.domain.enums import MemberRole
 from app.models import AuditEvent, Store, Workspace, WorkspaceMember
-from app.schemas.stores import StoreCreate, StoreOut, StoreSettings
+from app.schemas.stores import StoreCreate, StoreOut, StoreSettings, StoreUpdate
 
 
 def list_user_stores(db: Session, user: AuthUser) -> list[StoreOut]:
@@ -58,3 +58,23 @@ def create_store(db: Session, user: AuthUser, data: StoreCreate, *, is_demo: boo
     ))
     db.flush()
     return to_out(store, MemberRole.OWNER.value)
+
+
+def update_store(db: Session, user: AuthUser, store: Store, role: str, data: StoreUpdate) -> StoreOut:
+    """Les tarifs par défaut ne modifient jamais les commandes existantes (valeurs figées à la création)."""
+    changed: dict = {}
+    if data.name is not None and data.name != store.name:
+        changed["name"] = {"from": store.name, "to": data.name}
+        store.name = data.name
+    if data.settings is not None:
+        new = data.settings.model_dump(mode="json")
+        old = StoreSettings.model_validate(store.settings or {}).model_dump(mode="json")
+        diff = {k: {"from": old.get(k), "to": v} for k, v in new.items() if old.get(k) != v}
+        if diff:
+            changed["settings"] = diff
+            store.settings = new
+    if changed:
+        db.add(AuditEvent(store_id=store.id, actor_id=user.id, action="store.updated", entity_type="store",
+                          entity_id=store.id, changed_fields=changed, request_id=request_id_var.get()))
+        db.flush()
+    return to_out(store, role)

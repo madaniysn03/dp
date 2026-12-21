@@ -14,7 +14,10 @@ class StoreSettings(ApiModel):
     default_return_fee: MoneyIn | None = None
     default_packaging_fee: MoneyIn | None = None
     default_commission: MoneyIn | None = None
+    default_other_variable_cost: MoneyIn | None = None
     stale_shipment_days: int = Field(default=10, ge=1, le=90)
+    # Choix explicite : un remboursement vide sur une commande LIVRÉE vaut 0 (sinon il reste inconnu).
+    assume_no_refund_when_blank: bool = False
 
 
 class StoreCreate(ApiModel):
@@ -43,6 +46,21 @@ class StoreCreate(ApiModel):
     def _mad(cls, v: str) -> str:
         if v != "MAD":
             raise ValueError("Seule la devise MAD est prise en charge.")
+        return v
+
+
+class StoreUpdate(ApiModel):
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    settings: StoreSettings | None = None
+
+    @field_validator("name")
+    @classmethod
+    def _strip(cls, v: str | None) -> str | None:
+        if v is None:
+            return v
+        v = v.strip()
+        if not v:
+            raise ValueError("Le nom est obligatoire.")
         return v
 
 

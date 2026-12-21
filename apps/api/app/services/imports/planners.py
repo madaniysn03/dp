@@ -59,6 +59,7 @@ DEFAULT_FIELDS = {
     "return_fee": "default_return_fee",
     "packaging_fee": "default_packaging_fee",
     "commission": "default_commission",
+    "other_variable_cost": "default_other_variable_cost",
 }
 
 

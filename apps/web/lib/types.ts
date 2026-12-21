@@ -6,7 +6,9 @@ export type StoreSettings = {
   default_return_fee: Money | null;
   default_packaging_fee: Money | null;
   default_commission: Money | null;
+  default_other_variable_cost: Money | null;
   stale_shipment_days: number;
+  assume_no_refund_when_blank: boolean;
 };
 
 export type Store = {
@@ -27,3 +29,8 @@ export type Me = {
   memberships: { workspace_id: string; role: string }[];
   stores: Store[];
 };
+
+/** Indicateur : value=null ⇒ résultat complet indisponible ; known_subtotal = provisoire partiel. */
+export type Metric = { value: string | null; complete: boolean; known_subtotal: string | null; reason: string | null };
+
+export type OrderStatus = "NEW" | "CONFIRMED" | "SHIPPED" | "DELIVERED" | "REFUSED" | "RETURNED" | "CANCELLED" | "UNKNOWN";

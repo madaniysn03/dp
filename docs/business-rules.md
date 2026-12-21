@@ -83,6 +83,19 @@ Exemples :
 - Un élément critique manquant (CA, statut, coût) rend la contribution de la commande `null`. `missing` liste les champs en cause et `known_direct_cost` donne la somme des coûts connus.
 - Agrégat : la valeur totale est `null` dès qu'une commande est incomplète. Sont alors fournis le `known_subtotal` (chiffre provisoire **partiel**), le nombre de commandes incomplètes et la raison `INCOMPLETE_ORDERS`.
 
+### Valeurs par défaut et corrections (adaptateur base → moteur)
+
+Ordre de résolution d'un frais, du plus fort au plus faible :
+1. valeur présente sur la commande : import transporteur ou **correction manuelle** (protégée contre l'écrasement par un import) ;
+2. **tarif par défaut de la boutique figé à la création de la commande** (`order_costs.provenance.defaults`), appliqué seulement si le statut permet que le frais ait été engagé ; jamais pour un statut inconnu ;
+3. sinon la règle d'applicabilité ci-dessus : 0 « non applicable » ou inconnu.
+
+- Modifier les tarifs de la boutique ne change **aucune** commande existante. L'action « Figer les tarifs sur les commandes déjà importées » (aperçu puis confirmation) complète uniquement les tarifs absents ; elle ne remplace jamais une valeur connue ni un tarif déjà figé.
+- Les 5 frais ont un tarif par défaut possible, dont « autres frais variables » (sinon toute commande expédiée resterait incomplète).
+- Corriger un frais à « vide » le rend explicitement inconnu, même si un tarif par défaut était figé.
+- **Remboursement d'une commande livrée laissé vide** : inconnu par défaut. Le paramètre de boutique `assume_no_refund_when_blank` (désactivé par défaut, choix explicite) le traite comme 0 ; la valeur est alors affichée « 0 présumé ». Les commandes retournées ne sont jamais concernées.
+- **Coût produit** : le coût courant d'un produit s'applique aux nouvelles commandes. L'application aux commandes existantes est une action explicite avec aperçu de l'impact et empreinte anti-concurrence (`PREVIEW_STALE` si les données ont changé) ; elle ignore les coûts de ligne corrigés à la main.
+
 ## 5. Publicité
 
 | Couverture de la période | Effet |
@@ -94,6 +107,7 @@ Exemples :
 - Une dépense sans SKU est « non allouée ». Elle est comptée une seule fois, au niveau boutique.
 - Segment filtré par statut ou transporteur : les indicateurs après publicité sont masqués (`SEGMENT_WITHOUT_AD_ATTRIBUTION`). Toute la publicité n'est jamais soustraite à un segment.
 - Aucune répartition automatique de la publicité par ratio. Aucun CAC.
+- Une période n'est confirmée que si **chaque jour** est couvert par une confirmation valide. Un import qui modifie des dépenses d'une période confirmée invalide la confirmation. « Aucune dépense » est refusé s'il existe des dépenses sur la période.
 
 ## 6. Répartition par produit
 

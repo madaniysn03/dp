@@ -1,6 +1,6 @@
 # COD Profit Tracker — Plan de réalisation (MVP P0)
 
-Statut : **étapes 1–3 livrées — étape 4 (API et UI cœur) à suivre**
+Statut : **étapes 1–4 livrées — étape 5 (opérations) à suivre**
 Date : 21 décembre 2026
 Source : cahier des charges v1.0 du 21/12/2026
 
@@ -104,6 +104,7 @@ XLSX, connecteurs API (Shopify, YouCan, Meta, TikTok, transporteurs), invitation
 | 2026-12-21 | Étape 1 | Voir détail ci-dessous |
 | 2026-12-21 | Étape 2 | Moteur pur + 54 tests de domaine ; voir détail ci-dessous |
 | 2026-12-21 | Étape 3 | Imports CSV des 6 types, aperçu/validation idempotents, assistant web ; 102 tests |
+| 2026-12-21 | Étape 4 | Tableau de bord, commandes, produits, paramètres (API + écrans) ; 114 tests |
 
 ### Étape 1 — détail
 
@@ -167,3 +168,21 @@ Limites connues :
 - Livraisons/retours partiels non pris en charge (signalés `PARTIAL_FULFILLMENT_UNSUPPORTED`).
 - Les coûts produits ne sont pas appliqués rétroactivement (avertissement `COST_NOT_RETROACTIVE`) ; l'application rétroactive avec aperçu arrive à l'étape 4.
 - Le fichier est relu à l'étape d'analyse puis à l'aperçu ; la validation n'utilise que le brouillon serveur. Pas de limitation de débit sur les imports avant l'étape 7.
+
+### Étape 4 — détail
+
+Livré :
+- Adaptateur base → moteur (`app/services/analytics/loader.py`) : tarifs par défaut figés appliqués selon le statut, corrections manuelles, remboursement « 0 présumé » sur paramètre explicite, couverture publicitaire jour par jour.
+- API : `GET /dashboard` (agrégats, période précédente, série quotidienne, seuil indicatif, produits extrêmes, état des données), `GET /orders` (filtres statut / transporteur / recherche / incomplètes, tri, pagination), `GET|PATCH /orders/{id}` (détail avec provenance de chaque valeur, corrections protégées et auditées), `GET /products`, `GET|PATCH /products/{id}`, `apply-cost/preview|confirm`, `PATCH /stores/{id}`, `apply-defaults/preview|confirm`, `POST /ad-coverage` et invalidation, `GET /carriers`.
+- Web : vue d'ensemble (alertes de données, confirmation des dépenses publicitaires, indicateurs avec « résultat complet indisponible » + provisoire partiel, graphique quotidien avec vue tableau, coûts, statuts, seuil), commandes + détail + correction, produits + détail + application de coût avec aperçu, paramètres + figer les tarifs. Période et filtres dans l'URL.
+
+Vérifié :
+- Pytest : 114 tests, dont 12 d'intégration étape 4 sur un jeu calculé à la main (contribution 400,00 → 320,00 DH après publicité, taux 0,3975), segment sans attribution publicitaire, rapprochement produits = boutique, corrections (validation, protection au réimport, audit), application de coût (empreinte périmée refusée, portée par période), tarifs figés non rétroactifs, remboursement présumé, couverture partielle, accès inter-boutiques (404), validation des périodes.
+- Performance locale : tableau de bord sur 10 000 commandes en 1,2 s, liste triée en 0,8 s.
+- Navigateur : parcours tableau de bord → produit → application de coût → paramètres → figer les tarifs → commande incomplète → correction ; 1024 px et 375 px sans débordement horizontal ; contribution affichée identique au calcul manuel (−45,00 DH pour le refus).
+
+Limites connues :
+- Calculs à la volée sur chaque requête (pas de cache) : suffisant jusqu'à ~10 000 commandes par période ; au-delà, agrégats matérialisés à prévoir.
+- Les tarifs par défaut des transporteurs (table `carriers`) ne sont pas encore utilisés ; seuls ceux de la boutique s'appliquent.
+- Pas de correction manuelle du statut d'une commande ni du coût unitaire d'une ligne isolée (passer par l'import ou l'application de coût).
+- Comparaison avec la période précédente : valeur précédente affichée seulement si les deux périodes sont complètes, sans pourcentage de variation.

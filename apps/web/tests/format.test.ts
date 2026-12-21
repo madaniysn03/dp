@@ -40,3 +40,16 @@ describe("formatPercentFromRatio", () => {
     expect(formatDecimal("999.999")).toBe(`1${S}000,00`);
   });
 });
+
+import { parseMoneyInput } from "../lib/money-input";
+
+describe("parseMoneyInput", () => {
+  it("accepte virgule et point, refuse le reste", () => {
+    expect(parseMoneyInput("249,5")).toEqual({ ok: true, value: "249.50" });
+    expect(parseMoneyInput(" 1 249.00 DH")).toEqual({ ok: true, value: "1249.00" });
+    expect(parseMoneyInput("")).toEqual({ ok: true, value: null });
+    expect(parseMoneyInput("-3").ok).toBe(false);
+    expect(parseMoneyInput("1,234").ok).toBe(false);
+    expect(parseMoneyInput("abc").ok).toBe(false);
+  });
+});
