@@ -109,6 +109,9 @@ Ordre de résolution d'un frais, du plus fort au plus faible :
 - Aucune répartition automatique de la publicité par ratio. Aucun CAC.
 - Une période n'est confirmée que si **chaque jour** est couvert par une confirmation valide. Un import qui modifie des dépenses d'une période confirmée invalide la confirmation. « Aucune dépense » est refusé s'il existe des dépenses sur la période.
 
+- Toute création, modification ou suppression d'une dépense invalide la confirmation d'exhaustivité des jours concernés ; il faut reconfirmer.
+- Une dépense saisie avec un SKU doit viser un produit existant ; une même campagne ne peut pas avoir à la fois une ligne agrégée et des lignes par SKU le même jour.
+
 ## 6. Répartition par produit
 
 - Remise de commande, livraison facturée, remboursement et frais directs communs sont répartis au prorata des montants nets de ligne. Si tous les nets sont nuls, on utilise les quantités ; sinon la commande est rejetée.
@@ -163,6 +166,9 @@ Il n'y a aucune recommandation automatique de dépense.
 - Un remboursement versé séparément au client n'est pas déduit de l'attendu sans preuve d'une retenue.
 - Une allocation ne peut pas dépasser le montant disponible du versement. Un montant négatif n'est admis que comme correction documentée.
 - Recevoir un versement ne modifie jamais la contribution.
+- Une allocation n'est jamais supprimée : une erreur se corrige par une allocation négative marquée « correction » avec une note.
+- Le transporteur d'un versement est reconnu sans tenir compte de la casse ; un nouveau nom crée un transporteur.
+- Les exports CSV laissent vide une valeur inconnue (jamais 0) et préfixent d'une apostrophe toute cellule commençant par `=`, `+`, `-`, `@`, tabulation ou retour chariot.
 
 ## 10. Cas de référence
 

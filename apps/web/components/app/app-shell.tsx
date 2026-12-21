@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { FileUp, LayoutDashboard, LogOut, Menu, Package, Settings, ShoppingBag, X } from "lucide-react";
+import { FileText, FileUp, LayoutDashboard, LogOut, Megaphone, Menu, Package, Settings, ShoppingBag, Truck, Wallet, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -13,6 +13,10 @@ const NAV = [
   { href: "/app", label: "Vue d'ensemble", icon: LayoutDashboard },
   { href: "/app/orders", label: "Commandes", icon: ShoppingBag },
   { href: "/app/products", label: "Produits", icon: Package },
+  { href: "/app/ads", label: "Publicité", icon: Megaphone },
+  { href: "/app/delivery", label: "Livraison", icon: Truck },
+  { href: "/app/cash", label: "Trésorerie", icon: Wallet },
+  { href: "/app/report", label: "Rapport", icon: FileText },
   { href: "/app/imports", label: "Imports", icon: FileUp },
   { href: "/app/settings", label: "Paramètres", icon: Settings },
 ];
@@ -53,7 +57,7 @@ export function AppShell({ email, storeName, children }: { email: string | null;
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-surface lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-surface lg:flex print:hidden">
         <div className="flex h-14 items-center border-b border-line px-4">
           <Brand />
         </div>
@@ -76,7 +80,7 @@ export function AppShell({ email, storeName, children }: { email: string | null;
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur lg:px-6">
+        <header className="sticky top-0 z-30 flex h-14 print:hidden items-center gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur lg:px-6">
           <button
             className="rounded-md p-2 hover:bg-canvas lg:hidden"
             onClick={() => setOpen(true)}
@@ -97,7 +101,7 @@ export function AppShell({ email, storeName, children }: { email: string | null;
             </button>
           </div>
         </header>
-        <main className="flex-1 px-4 py-6 lg:px-8">{children}</main>
+        <main className="flex-1 px-4 py-6 lg:px-8 print:p-0">{children}</main>
       </div>
     </div>
   );

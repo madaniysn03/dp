@@ -1,6 +1,6 @@
 # COD Profit Tracker — Plan de réalisation (MVP P0)
 
-Statut : **étapes 1–4 livrées — étape 5 (opérations) à suivre**
+Statut : **étapes 1–5 livrées — étape 6 (commercial) à suivre**
 Date : 21 décembre 2026
 Source : cahier des charges v1.0 du 21/12/2026
 
@@ -73,7 +73,7 @@ Chaque étape se termine par : tests exécutés, vérification desktop/mobile si
 - États chargement/vide/erreur/incomplet, filtres dans l'URL.
 - **Validation** : valeurs du dashboard = valeurs moteur, rendu 360/768/1280/1440.
 
-### Étape 5 — Opérations
+### Étape 5 — Opérations ✅
 - Publicité (CRUD, couverture confirmée), livraison (KPI transporteurs, file de résolution), versements (allocations, soldes), rapports et exports CSV, page rapport imprimable.
 - **Validation** : versement reçu → contribution inchangée ; pas de double compte.
 
@@ -105,6 +105,7 @@ XLSX, connecteurs API (Shopify, YouCan, Meta, TikTok, transporteurs), invitation
 | 2026-12-21 | Étape 2 | Moteur pur + 54 tests de domaine ; voir détail ci-dessous |
 | 2026-12-21 | Étape 3 | Imports CSV des 6 types, aperçu/validation idempotents, assistant web ; 102 tests |
 | 2026-12-21 | Étape 4 | Tableau de bord, commandes, produits, paramètres (API + écrans) ; 114 tests |
+| 2026-12-21 | Étape 5 | Publicité, livraison, trésorerie, exports CSV, rapport imprimable ; 121 tests |
 
 ### Étape 1 — détail
 
@@ -186,3 +187,24 @@ Limites connues :
 - Les tarifs par défaut des transporteurs (table `carriers`) ne sont pas encore utilisés ; seuls ceux de la boutique s'appliquent.
 - Pas de correction manuelle du statut d'une commande ni du coût unitaire d'une ligne isolée (passer par l'import ou l'application de coût).
 - Comparaison avec la période précédente : valeur précédente affichée seulement si les deux périodes sont complètes, sans pourcentage de variation.
+
+### Étape 5 — détail
+
+Livré :
+- API (`app/api/v1/ops.py`, services `app/services/ops/*`) :
+  - publicité : `GET|POST /ad-spend`, `PATCH|DELETE /ad-spend/{id}` (saisie manuelle, SKU inconnu refusé, doublon et chevauchement agrégat/détail refusés, invalidation automatique de la couverture des jours touchés, audit) ;
+  - livraison : `GET /delivery/carriers` (par transporteur, y compris « Sans transporteur » : statuts, en transit, expéditions sans nouvelles, taux de livraison/refus sur clôturées, frais aller moyen connu, frais transport, coût des refus/retours) et `GET /delivery/queue` (motifs : expédition sans nouvelles, statut inconnu, récupération inconnue, frais inconnus, remboursement inconnu, coût produit manquant) ;
+  - trésorerie : `GET /cash` (attendu / reçu alloué / reste à recevoir par commande, états, versements de la période, non alloué total), `POST /settlements`, `GET /settlements/{id}`, `POST /settlements/{id}/allocations` (verrou sur le versement, plafond du disponible, correction négative avec note obligatoire, commande d'une autre boutique introuvable) ;
+  - exports : `GET /exports/{orders|products|cash|settlements|ad-spend}.csv` (BOM UTF-8, « ; », préambule boutique/période, cellule vide = inconnu, protection contre l'injection de formules, aucune donnée client).
+- Web : écrans Publicité (totaux par canal, confirmation/annulation de couverture avec historique, saisie, modification en ligne, suppression confirmée), Livraison (tableau transporteurs + file « À traiter » filtrable), Trésorerie (indicateurs séparés du résultat, saisie de versement, allocations dépliables, rapprochement filtré par état), Rapport (synthèse imprimable / PDF via le navigateur, exports CSV).
+
+Vérifié :
+- Pytest : 121 tests, dont 7 d'intégration étape 5 : **versement reçu puis alloué → CA, coûts et contribution strictement identiques**, états de rapprochement (COLLECTED vs ESTIMATED, PARTIEL après allocation), règles d'allocation, CRUD publicitaire et invalidation de couverture, KPI transporteurs et file, exports (injection neutralisée), isolation inter-boutiques.
+- Navigateur : versement synthétique saisi, dépassement refusé, allocation → état « Partiel » ; rapport affichant la même contribution qu'avant le versement ; 1280 px et 375 px sans débordement horizontal (correctif appliqué au rapport).
+
+Limites connues :
+- Pas d'import de relevé de versements par l'écran Trésorerie autre que l'assistant d'import existant ; pas de rapprochement automatique (proposition de correspondances) : allocation manuelle commande par commande.
+- Pas de suppression d'une allocation : on corrige par une allocation négative documentée (historique conservé).
+- Listes plafonnées (1 000 dépenses, 500 rapprochements, 200 commandes dans la file) : l'export CSV donne la totalité.
+- Le rapport imprimable s'appuie sur l'impression du navigateur (pas de génération PDF serveur).
+
