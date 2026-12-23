@@ -28,3 +28,8 @@ var/
 
 # Compte de test E2E éphémère
 apps/web/e2e/.auth/
+
+# Images brutes de la vidéo de démo
+apps/web/scripts/demo-video/out/
+# Voix off générée (ElevenLabs) : pistes régénérables, hors dépôt
+apps/web/scripts/demo-video/voice/

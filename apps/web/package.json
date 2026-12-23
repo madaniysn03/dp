@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "demo:video": "playwright test --config scripts/demo-video/playwright.config.ts && cd scripts/demo-video && swift encode.swift out out/video-muette.mp4 && swift mux.swift out/video-muette.mp4 out voice ../../../../docs/media/demo-cod-profit-tracker.mp4 && python3 captions.py out ../../../../docs/media/demo-cod-profit-tracker.fr.srt",
+    "demo:voice": "cd scripts/demo-video && python3 -I tts.py voice && for f in voice/*.mp3; do afconvert -f m4af -d aac -b 128000 \"$f\" \"${f%.mp3}.m4a\"; done && swift durations.swift voice > voice/durations.json"
   },
   "dependencies": {
     "@supabase/auth-js": "2.121.0",

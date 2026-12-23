@@ -1,0 +1,56 @@
+1
+00:00:00,002 --> 00:00:08,994
+COD Profit Tracker : la rentabilité réelle de vos ventes en paiement à la livraison. Démonstration sur des données entièrement fictives.
+
+2
+00:00:08,997 --> 00:00:16,082
+Vous vendez en paiement à la livraison. Mais votre chiffre d'affaires ne vous dit pas si vous gagnez vraiment de l'argent.
+
+3
+00:00:16,082 --> 00:00:23,166
+Refus, retours, transport et publicité réduisent votre marge. L'outil les compte tous.
+
+4
+00:00:23,166 --> 00:00:32,158
+Voici une boutique fictive sur soixante jours. En haut, le chiffre d'affaires réellement livré, puis la contribution, avant et après publicité.
+
+5
+00:00:32,158 --> 00:00:38,224
+Quand une information manque, l'outil le signale. Un inconnu n'est jamais compté comme zéro.
+
+6
+00:00:38,224 --> 00:00:45,125
+Les indicateurs : taux de livraison et de refus, panier moyen, et coût publicitaire par commande livrée.
+
+7
+00:00:45,125 --> 00:00:49,650
+La contribution jour par jour, et le détail de tous les coûts directs.
+
+8
+00:00:49,650 --> 00:00:57,533
+Chaque commande a son détail. Une commande refusée coûte de l'argent, et on voit exactement combien.
+
+9
+00:00:57,533 --> 00:01:04,488
+Transport aller, supplément retour, emballage : la contribution de cette commande est négative.
+
+10
+00:01:04,488 --> 00:01:10,599
+Par produit : ce qui rapporte, et ce qui perd de l'argent une fois les refus comptés.
+
+11
+00:01:10,599 --> 00:01:17,911
+Par transporteur : taux de livraison, frais, et colis sans nouvelles à relancer.
+
+12
+00:01:17,911 --> 00:01:26,238
+La trésorerie est séparée du résultat : ce que le transporteur a encaissé, ce qu'il vous a versé, et ce qui reste dû.
+
+13
+00:01:26,238 --> 00:01:33,376
+Pour vos propres chiffres, importez simplement vos exports CSV, avec un aperçu avant chaque validation.
+
+14
+00:01:33,376 --> 00:01:36,700
+Demandez votre accès pilote depuis la page d'accueil.
+

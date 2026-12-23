@@ -1,0 +1,19 @@
+{
+  "voice": { "id": "XrExE9yKIg1WjnnlVkGX", "name": "Matilda (ElevenLabs, voix prédéfinie)", "model": "eleven_multilingual_v2" },
+  "lines": [
+    { "id": "intro", "text": "COD Profit Tracker : la rentabilité réelle de vos ventes en paiement à la livraison. Démonstration sur des données entièrement fictives." },
+    { "id": "problem1", "text": "Vous vendez en paiement à la livraison. Mais votre chiffre d'affaires ne vous dit pas si vous gagnez vraiment de l'argent." },
+    { "id": "problem2", "text": "Refus, retours, transport et publicité réduisent votre marge. L'outil les compte tous." },
+    { "id": "dash1", "text": "Voici une boutique fictive sur soixante jours. En haut, le chiffre d'affaires réellement livré, puis la contribution, avant et après publicité." },
+    { "id": "dash2", "text": "Quand une information manque, l'outil le signale. Un inconnu n'est jamais compté comme zéro." },
+    { "id": "dash3", "text": "Les indicateurs : taux de livraison et de refus, panier moyen, et coût publicitaire par commande livrée." },
+    { "id": "dash4", "text": "La contribution jour par jour, et le détail de tous les coûts directs." },
+    { "id": "orders1", "text": "Chaque commande a son détail. Une commande refusée coûte de l'argent, et on voit exactement combien." },
+    { "id": "orders2", "text": "Transport aller, supplément retour, emballage : la contribution de cette commande est négative." },
+    { "id": "products", "text": "Par produit : ce qui rapporte, et ce qui perd de l'argent une fois les refus comptés." },
+    { "id": "delivery", "text": "Par transporteur : taux de livraison, frais, et colis sans nouvelles à relancer." },
+    { "id": "cash", "text": "La trésorerie est séparée du résultat : ce que le transporteur a encaissé, ce qu'il vous a versé, et ce qui reste dû." },
+    { "id": "cta", "text": "Pour vos propres chiffres, importez simplement vos exports CSV, avec un aperçu avant chaque validation." },
+    { "id": "outro", "text": "Demandez votre accès pilote depuis la page d'accueil." }
+  ]
+}

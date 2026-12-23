@@ -4,6 +4,8 @@ Support : la **démo publique** (`/demo`), entièrement fictive et en lecture se
 
 Avant de commencer, ouvrez `/demo` dans un onglet et vérifiez que la bannière « Démonstration — … entièrement fictifs » est visible. Les montants dépendent de la date de génération (`seed-public-demo`) : citez ceux qui s'affichent, pas ceux de ce guide.
 
+Une version enregistrée avec voix off (98 s) est disponible dans [media/](media/README.md).
+
 ## Script
 
 | Temps | Écran | Ce que vous dites |

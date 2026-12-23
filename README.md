@@ -108,6 +108,8 @@ cd apps/api && RUN_PERF=1 .venv/bin/pytest tests/test_perf.py -s
 
 | Document | Contenu |
 |---|---|
+| [docs/README.md](docs/README.md) | **Index de la documentation** |
+| [docs/user-guide.md](docs/user-guide.md) | Guide utilisateur du marchand |
 | [docs/business-rules.md](docs/business-rules.md) | Règles de calcul (résultat, trésorerie, complétude) |
 | [docs/import-guide.md](docs/import-guide.md) | Formats d'import, colonnes, erreurs |
 | [docs/api.md](docs/api.md) | Conventions et routes de l'API |
