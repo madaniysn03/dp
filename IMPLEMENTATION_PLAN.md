@@ -1,6 +1,6 @@
 # COD Profit Tracker — Plan de réalisation (MVP P0)
 
-Statut : **étapes 1–6 livrées — étape 7 (durcissement) à suivre**
+Statut : **étapes 1–7 livrées (P0 complet en local, non déployé)**
 Date : 21 décembre 2026
 Source : cahier des charges v1.0 du 21/12/2026
 
@@ -80,7 +80,7 @@ Chaque étape se termine par : tests exécutés, vérification desktop/mobile si
 ### Étape 6 — Commercial ✅
 - Landing, démo publique lecture seule, formulaire lead, login, onboarding (démo isolée / données réelles + checklist), paramètres, suppression de boutique.
 
-### Étape 7 — Durcissement
+### Étape 7 — Durcissement ✅
 - Playwright (10 parcours), accessibilité (clavier, focus, contrastes), sécurité (CORS, rate limits, tailles, CSV injection), mesure de performance (10 000 commandes), documentation (`README`, `docs/*`, guides démo et premier client, rapport de tests, guide de déploiement).
 
 ## 5. Hypothèses retenues (option la plus simple)
@@ -107,6 +107,7 @@ XLSX, connecteurs API (Shopify, YouCan, Meta, TikTok, transporteurs), invitation
 | 2026-12-21 | Étape 4 | Tableau de bord, commandes, produits, paramètres (API + écrans) ; 114 tests |
 | 2026-12-21 | Étape 5 | Publicité, livraison, trésorerie, exports CSV, rapport imprimable ; 121 tests |
 | 2026-12-23 | Étape 6 | Landing, démo publique, leads, onboarding, espace démo privé, suppression de boutique ; 130 tests |
+| 2026-12-23 | Étape 7 | Sécurité, performance, 10 parcours Playwright, accessibilité axe, documentation ; 157 tests API + 19 E2E ; 1 défaut financier critique corrigé |
 
 ### Étape 1 — détail
 
@@ -246,3 +247,53 @@ Limites connues :
 - Pas d'interface d'administration des leads (CLI seulement) ni de changement d'état depuis l'application.
 - La suppression est définitive et immédiate (pas de corbeille ni de délai de rétractation) ; les sauvegardes éventuelles de la base suivent leur propre durée de conservation, à documenter au déploiement.
 
+### Étape 7 — détail
+
+Livré :
+- Sécurité API (`app/core/limits.py`, `app/core/rate_limit.py`) :
+  - corps limités à 1 Mo (JSON) et 21 Mo (imports), y compris sans `Content-Length` ;
+  - en-têtes de sécurité, `no-store` sur l'API, HSTS en production ;
+  - débits limités sur les imports et exports (60 par 10 min et par utilisateur), en plus des leads et de la démo.
+- Sécurité web : CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS en production, `X-Powered-By` retiré.
+- Pagination portée à 200 lignes au maximum (CDC).
+- Performance : `tests/test_perf.py` (`RUN_PERF=1`) charge ~10 000 commandes fictives par le vrai pipeline d'import et écrit [docs/performance.md](docs/performance.md). Tableau de bord p95 1,4 s, import des commandes 5,1 s.
+- Playwright (`apps/web/e2e`) :
+  - les 10 parcours du CDC sur un compte local éphémère, avec un jeu fictif calculé à la main (recoupé par `test_e2e_dataset.py`) ;
+  - audits axe-core WCAG 2.x A/AA sur 16 pages à 360, 768, 1280 et 1440 px ;
+  - test clavier (lien d'évitement, focus visible, critère 2.5.8).
+- Accessibilité : lien « Aller au contenu », contraste de l'accent, tableaux défilants focalisables, noms accessibles, liens dans le texte soulignés, cibles d'au moins 24 px, focus des champs date.
+- Documentation : `docs/security.md`, `docs/deployment.md` (sauvegardes, incident), `docs/api.md`, `docs/demo-guide.md`, `docs/first-client-guide.md`, `docs/test-report.md`, README.
+
+Défauts trouvés et corrigés :
+- **Critique, financier** : avec le séparateur « , », un montant « 300.00 » était lu 30 000. La lecture des séparateurs est désormais stricte (sinon rejet explicite) et le défaut de l'assistant est « . », comme les modèles. Données locales vérifiées, aucune touchée.
+- La page Imports visait toujours la boutique réelle, même avec la démo affichée : elle suit maintenant la boutique affichée et nomme la destination.
+- Compte neuf : la création de la démo ramenait à l'onboarding (profil périmé conservé par Next.js) ; la redirection attend un profil rechargé.
+- Démo privée : la comparaison « période précédente 0,00 » trompeuse est désactivée.
+
+Vérifié :
+- Pytest 157 (+1 mesure de performance à part).
+- Vitest 11, tsc et ESLint sans erreur.
+- Playwright 19/19.
+- Détail : [docs/test-report.md](docs/test-report.md).
+
+## 8. Limites connues du P0 (liste finale)
+
+Produit :
+- Import CSV seulement : pas de XLSX ni de connecteur (Shopify, YouCan, Meta, TikTok, transporteurs).
+- Une boutique réelle par compte, rôle propriétaire seul, pas d'invitation.
+- Pas de changement de mot de passe en libre-service ni d'interface d'administration des leads (CLI).
+- Résultats calculés à la volée : au-delà d'environ 10 000 commandes par période, prévoir des agrégats matérialisés.
+- La comparaison avec la période précédente affiche 0 quand aucune donnée n'a été importée pour cette période (boutique réelle) : l'absence d'import n'est pas distinguée d'une absence de ventes.
+- Applicabilité des frais par statut et délai de clôture de 10 jours : conventions à valider avec les pilotes.
+
+Sécurité et exploitation :
+- Rien n'est déployé ; aucune sauvegarde n'est configurée, donc aucune n'est garantie tant qu'une restauration n'a pas été testée.
+- Limitation de débit en mémoire, valable pour une seule instance.
+- CSP web avec `'unsafe-inline'` pour les scripts (Next.js sans nonce).
+- Limites de débit de l'authentification déléguées à Supabase, à revoir avant l'ouverture.
+- Aucun audit de sécurité externe ; aucune conformité réglementaire revendiquée.
+
+Tests :
+- E2E sur Chrome seulement ; pas de test de charge concurrente.
+- Accessibilité vérifiée par axe-core et le clavier ; pas d'audit avec lecteur d'écran ni de zoom à 400 %.
+- Mesures de performance sur poste local, à refaire sur l'infrastructure cible.

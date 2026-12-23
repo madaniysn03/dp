@@ -23,7 +23,7 @@ export function ImportHistory({ storeId, batches }: { storeId: string; batches: 
     return <p className="rounded-lg border border-dashed border-line-strong p-6 text-center text-sm text-ink-muted">Aucun import pour l&apos;instant.</p>;
   }
   return (
-    <div className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
+    <div role="region" aria-label="Historique des imports (défilement horizontal)" tabIndex={0} className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
       <table className="w-full min-w-[720px] text-sm">
         <caption className="sr-only">Historique des imports</caption>
         <thead className="bg-canvas text-left text-xs text-ink-muted">

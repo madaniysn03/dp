@@ -54,6 +54,10 @@ def owner_engine(settings):
 
 @pytest.fixture(autouse=True)
 def clean_db(owner_engine):
+    from app.core.rate_limit import ALL_LIMITERS
+
+    for limiter in ALL_LIMITERS:
+        limiter.reset()
     yield
     tables = ", ".join(t.name for t in Base.metadata.sorted_tables)
     with owner_engine.begin() as conn:

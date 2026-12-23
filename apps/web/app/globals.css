@@ -11,8 +11,8 @@
   --color-ink-muted: #5f6b7d; /* 5.2:1 sur blanc — AA */
   --color-line: #e3e8ef;
   --color-line-strong: #cbd3df;
-  --color-accent: #177c85;
-  --color-accent-hover: #12646b;
+  --color-accent: #136b73; /* ≥ 5.3:1 sur tous les fonds teintés — AA */
+  --color-accent-hover: #0f5960;
   --color-accent-soft: #e6f3f4;
   --color-positive: #137a46;
   --color-positive-soft: #e7f5ed;
@@ -42,6 +42,13 @@ body {
 }
 
 :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Champs date : Chrome place le focus dans un segment interne, :focus-visible ne s'applique pas toujours à l'élément. */
+input[type="date"]:focus,
+input[type="month"]:focus {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }

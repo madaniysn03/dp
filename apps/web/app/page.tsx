@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Brand } from "@/components/app/brand";
 import { DemoPreview } from "@/features/landing/demo-preview";
 import { LeadForm } from "@/features/landing/lead-form";
+import { SkipLink } from "@/components/ui/skip-link";
 
 export const metadata: Metadata = {
   title: { absolute: "COD Profit Tracker — le vrai bénéfice de votre e-commerce COD" },
@@ -33,6 +34,7 @@ const FAQ = [
 export default function Home() {
   return (
     <div className="bg-surface">
+      <SkipLink />
       <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
           <Brand />
@@ -45,7 +47,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <section className="border-b border-line bg-canvas">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 lg:grid-cols-[1fr_1.1fr] lg:py-20">
             <div>

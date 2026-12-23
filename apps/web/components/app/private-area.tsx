@@ -40,17 +40,19 @@ export function PrivateArea({ children, bare = false }: { children: React.ReactN
   const fetchMe = useCallback(
     () =>
       api<Me>("/me").then(
-        (data) => {
+        (data): Me | null => {
           setError(null);
           setMe(data);
+          return data;
         },
         async (e: unknown) => {
           if (e instanceof ApiError && e.status === 401) {
             await signOut();
             router.replace("/login");
-            return;
+            return null;
           }
           setError(e instanceof ApiError ? e.message : "Erreur inattendue.");
+          return null;
         },
       ),
     [router, signOut],

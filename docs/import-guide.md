@@ -10,7 +10,8 @@
 ## Formats acceptés
 - CSV UTF-8 (avec ou sans BOM) ; Windows-1252 / ISO-8859-1 sur choix explicite.
 - Séparateur `;` ou `,` (détecté sur l'en-tête). 20 Mo et 50 000 lignes maximum.
-- Montants en MAD : `249.50`, `249,50` (option virgule), `1 249,50 DH`. Toute autre devise est refusée.
+- Montants en MAD : `249.50`, `1,249.50` (séparateur « . », par défaut), `249,50` et `1.249,50` (option virgule), `1 249,50 DH`. Toute autre devise est refusée.
+  Un séparateur de milliers n'est accepté qu'entre des groupes de 3 chiffres : `300.00` lu avec l'option virgule est **refusé** (« Point décimal détecté »), jamais réinterprété en 30 000.
 - Dates `AAAA-MM-JJ[ HH:MM]` ou `JJ/MM/AAAA[ HH:MM]`, heure locale de la boutique (Africa/Casablanca). Le format MM/JJ n'est jamais deviné.
 
 ## Statuts

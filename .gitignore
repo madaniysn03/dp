@@ -25,3 +25,6 @@ test-results/
 .vscode/
 # Uploads temporaires
 var/
+
+# Compte de test E2E éphémère
+apps/web/e2e/.auth/

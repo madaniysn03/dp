@@ -3,7 +3,7 @@ import uuid
 from pathlib import Path
 from typing import Annotated, Any
 
-from fastapi import APIRouter, File, Form, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
@@ -11,6 +11,7 @@ from app.api.deps import StoreRead, StoreWrite, UserDb
 from app.core.config import REPO_ROOT
 from app.core.csv_export import to_csv
 from app.core.errors import ApiError, not_found
+from app.core.rate_limit import imports_limiter
 from app.domain.enums import ImportType
 from app.domain.imports.parsing import MAX_BYTES_DEFAULT
 from app.services.imports import service
@@ -58,8 +59,15 @@ def template(import_type: ImportType) -> FileResponse:
     return FileResponse(path, media_type="text/csv; charset=utf-8", filename=TEMPLATES[import_type])
 
 
+def _limit_imports(access: StoreWrite) -> None:
+    imports_limiter.hit(str(access.user.id))
+
+
+ImportQuota = Annotated[None, Depends(_limit_imports)]
+
+
 @router.post("/stores/{store_id}/imports/analyze")
-async def analyze(access: StoreWrite, import_type: Annotated[ImportType, Form()],
+async def analyze(access: StoreWrite, _q: ImportQuota, import_type: Annotated[ImportType, Form()],
                   file: Annotated[UploadFile, File()], encoding: Annotated[str | None, Form()] = None,
                   delimiter: Annotated[str | None, Form()] = None) -> dict[str, Any]:
     """Lit l'en-tête et propose un mapping. Rien n'est stocké."""
@@ -68,7 +76,7 @@ async def analyze(access: StoreWrite, import_type: Annotated[ImportType, Form()]
 
 
 @router.post("/stores/{store_id}/imports/preview")
-async def preview(access: StoreWrite, db: UserDb, import_type: Annotated[ImportType, Form()],
+async def preview(access: StoreWrite, _q: ImportQuota, db: UserDb, import_type: Annotated[ImportType, Form()],
                   file: Annotated[UploadFile, File()], mapping: Annotated[str, Form()],
                   options: Annotated[str | None, Form()] = None,
                   source: Annotated[str, Form(max_length=60)] = "csv") -> dict[str, Any]:
@@ -86,7 +94,7 @@ class CommitIn(BaseModel):
 
 
 @router.post("/stores/{store_id}/imports/{batch_id}/commit")
-def commit(access: StoreWrite, db: UserDb, batch_id: uuid.UUID, body: CommitIn) -> dict[str, Any]:
+def commit(access: StoreWrite, _q: ImportQuota, db: UserDb, batch_id: uuid.UUID, body: CommitIn) -> dict[str, Any]:
     return service.commit(db, access, batch_id, allow_partial=body.allow_partial, replace_manual=body.replace_manual)
 
 

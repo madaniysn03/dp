@@ -89,7 +89,7 @@ export function CashView({ store }: { store: Store }) {
             {d.settlements.length === 0 ? (
               <EmptyBlock title="Aucun versement sur la période." />
             ) : (
-              <div className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
+              <div role="region" aria-label="Encaissements par commande (défilement horizontal)" tabIndex={0} className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
                 <table className="w-full min-w-[720px] text-sm">
                   <thead className="bg-canvas text-left text-xs text-ink-muted">
                     <tr>
@@ -117,7 +117,7 @@ export function CashView({ store }: { store: Store }) {
             {d.orders.items.length === 0 ? (
               <EmptyBlock title="Aucune commande suivie en trésorerie sur la période." />
             ) : (
-              <div className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
+              <div role="region" aria-label="Versements (défilement horizontal)" tabIndex={0} className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
                 <table className="w-full min-w-[820px] text-sm">
                   <thead className="bg-canvas text-left text-xs text-ink-muted">
                     <tr>
@@ -298,7 +298,7 @@ function NewSettlement({ store, onCreated }: { store: Store; onCreated: () => vo
   }
   return (
     <details className="rounded-[--radius-card] border border-line bg-surface p-4">
-      <summary className="cursor-pointer text-sm font-semibold">Saisir un versement</summary>
+      <summary className="cursor-pointer py-1 text-sm font-semibold">Saisir un versement</summary>
       <form onSubmit={submit} noValidate className="mt-3 flex flex-col gap-3">
         {formError && <Alert variant="error">{formError}</Alert>}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">

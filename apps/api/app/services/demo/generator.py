@@ -54,10 +54,15 @@ def _m(v: Decimal) -> str:
     return str(v.quantize(Decimal("0.01")))
 
 
-def generate(anchor: date, seed: int = SEED) -> DemoFiles:
-    """Données couvrant les DAYS jours qui précèdent `anchor` (exclu)."""
+def generate(anchor: date, seed: int = SEED, *, days: int = DAYS, daily: tuple[int, int] = (3, 8)) -> DemoFiles:
+    """Données couvrant les `days` jours qui précèdent `anchor` (exclu) ; `daily` = commandes par jour (min, max).
+
+    Les paramètres par défaut donnent le jeu de démonstration ; des valeurs plus grandes servent aux mesures de
+    performance (même distribution, plus de volume).
+    """
+    DAYS_ = days
     rng = random.Random(seed)
-    start = anchor - timedelta(days=DAYS)
+    start = anchor - timedelta(days=DAYS_)
     end = anchor - timedelta(days=1)
     by_sku = {p[0]: p for p in PRODUCTS}
 
@@ -65,10 +70,10 @@ def generate(anchor: date, seed: int = SEED) -> DemoFiles:
     delivery: list[list[object]] = []
     delivered_for_cash: list[tuple[str, str, date, Decimal]] = []  # transporteur, commande, date, net attendu
     n = 1000
-    for day in range(DAYS):
+    for day in range(DAYS_):
         d = start + timedelta(days=day)
         age = (anchor - d).days
-        for _ in range(rng.randint(3, 8)):
+        for _ in range(rng.randint(*daily)):
             n += 1
             oid = f"DEMO-{n}"
             carrier = rng.choice(list(CARRIERS))
@@ -147,7 +152,7 @@ def generate(anchor: date, seed: int = SEED) -> DemoFiles:
         week0 = week1
 
     ad_rows: list[list[object]] = []
-    for day in range(DAYS):
+    for day in range(DAYS_):
         d = start + timedelta(days=day)
         for channel, campaign, sku in CAMPAIGNS:
             base = {"demo-hiver": 140, "demo-montre": 70, "demo-gadgets": 90}[campaign]

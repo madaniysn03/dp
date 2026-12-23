@@ -72,7 +72,7 @@ export function ReportView({ store }: { store: Store }) {
             <KV k="Seuil indicatif" v={dash.data!.break_even.computable ? `budget pub max. ${formatMoney(dash.data!.break_even.max_ad_budget)}` : dash.data!.break_even.message} />
           </Section>
           <Section title="Produits">
-            <div className="overflow-x-auto"><table className="w-full min-w-[480px] print:min-w-0">
+            <div role="region" aria-label="Produits du rapport (défilement horizontal)" tabIndex={0} className="overflow-x-auto"><table className="w-full min-w-[480px] print:min-w-0">
               <thead className="text-left text-xs text-ink-muted"><tr><th className="py-1">SKU</th><th className="py-1 text-right">Cmd</th><th className="py-1 text-right">CA réalisé</th><th className="py-1 text-right">Avant pub</th><th className="py-1 text-right">Pub affectée</th><th className="py-1 text-right">Après pub affectée</th></tr></thead>
               <tbody>
                 {prods.data!.items.filter((p) => p.summary).map((p) => (
@@ -90,7 +90,7 @@ export function ReportView({ store }: { store: Store }) {
             <p className="mt-2 text-xs text-ink-muted">Publicité non allouée : {formatMoney(prods.data!.unallocated_ad_spend)} · rapprochement boutique : {mv(prods.data!.reconciled_store_contribution)}</p>
           </Section>
           <Section title="Transporteurs">
-            <div className="overflow-x-auto"><table className="w-full min-w-[480px] print:min-w-0">
+            <div role="region" aria-label="Transporteurs du rapport (défilement horizontal)" tabIndex={0} className="overflow-x-auto"><table className="w-full min-w-[480px] print:min-w-0">
               <thead className="text-left text-xs text-ink-muted"><tr><th className="py-1">Transporteur</th><th className="py-1 text-right">Cmd</th><th className="py-1 text-right">Livraison</th><th className="py-1 text-right">Refus</th><th className="py-1 text-right">Frais transport</th></tr></thead>
               <tbody>
                 {carriers.data!.carriers.map((c) => (

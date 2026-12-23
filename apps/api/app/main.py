@@ -9,6 +9,7 @@ from sqlalchemy import text
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
+from app.core.limits import BodySizeLimit, security_headers
 from app.core.logging import configure_logging, log_event, request_id_var
 from app.db.session import get_engine
 
@@ -26,6 +27,8 @@ def create_app() -> FastAPI:
         redoc_url=None,
     )
     install_error_handlers(app)
+    # Sous CORS (ajouté avant) : un refus 413 garde ses en-têtes CORS et reste lisible par le navigateur.
+    app.add_middleware(BodySizeLimit)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
@@ -48,8 +51,8 @@ def create_app() -> FastAPI:
             request_id_var.reset(token)
         duration_ms = round((time.perf_counter() - start) * 1000, 1)
         response.headers["X-Request-ID"] = rid
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Referrer-Policy"] = "no-referrer"
+        for k, v in security_headers(request.url.path, response.headers, settings.is_production).items():
+            response.headers[k] = v
         request_id_var.set(rid)
         # Chemin sans query string : aucune donnée de filtre ou de PII dans les logs.
         log_event(logger, "request", method=request.method, path=request.url.path,

@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Brand } from "@/components/app/brand";
 import { useAuth } from "@/components/app/auth-provider";
 import { DemoBanner, StoreSwitcher } from "@/components/app/store-switcher";
+import { SkipLink } from "@/components/ui/skip-link";
 
 /** Navigation : seules les sections réellement livrées sont listées (pas de lien inerte). */
 const NAV = [
@@ -58,6 +59,7 @@ export function AppShell({ email, children }: { email: string | null; children: 
 
   return (
     <div className="flex min-h-screen">
+      <SkipLink />
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-surface lg:flex print:hidden">
         <div className="flex h-14 items-center border-b border-line px-4">
           <Brand />
@@ -103,7 +105,7 @@ export function AppShell({ email, children }: { email: string | null; children: 
           </div>
         </header>
         <DemoBanner />
-        <main className="flex-1 px-4 py-6 lg:px-8 print:p-0">{children}</main>
+        <main id="contenu" tabIndex={-1} className="flex-1 px-4 py-6 outline-none lg:px-8 print:p-0">{children}</main>
       </div>
     </div>
   );

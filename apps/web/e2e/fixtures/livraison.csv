@@ -1,0 +1,4 @@
+order_id;status;outbound_fee;return_fee;collected_amount;withheld_fees;goods_recovered
+E2E-1;Livrée;30.00;0.00;300.00;30.00;
+E2E-2;Refusée;30.00;10.00;;40.00;oui
+E2E-3;Livrée;30.00;0.00;500.00;30.00;

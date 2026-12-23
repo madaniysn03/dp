@@ -10,6 +10,7 @@ import { ErrorBlock, LoadingBlock } from "@/components/ui/states";
 import { api, ApiError } from "@/lib/api";
 import { PUBLIC_DEMO_SCOPE, ScopeProvider } from "@/lib/scope";
 import type { Store } from "@/lib/types";
+import { SkipLink } from "@/components/ui/skip-link";
 
 type DemoInfo = { store: Store; range: { start: string | null; end: string | null }; label: string };
 
@@ -58,13 +59,14 @@ export function DemoArea({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <SkipLink />
       <div role="note" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-ink px-4 py-2 text-center text-sm text-white">
         <FlaskConical className="size-4 shrink-0" aria-hidden />
         <span><strong>Démonstration</strong> — boutique, produits, commandes et transporteurs entièrement fictifs. Lecture seule.</span>
         <Link href="/#acces-pilote" className="font-medium underline underline-offset-2">Demander un accès pilote</Link>
       </div>
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line bg-surface px-4 py-3 lg:px-8">
-        <Link href="/" aria-label="Accueil"><Brand /></Link>
+        <Link href="/" aria-label="COD Profit Tracker, accueil"><Brand /></Link>
         <nav aria-label="Démonstration" className="-mx-1 flex max-w-full gap-1 overflow-x-auto">
           {NAV.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || (href !== "/demo" && pathname.startsWith(`${href}/`));
@@ -79,7 +81,7 @@ export function DemoArea({ children }: { children: React.ReactNode }) {
         </nav>
         <Link href="/login" className="ml-auto text-sm font-medium text-accent hover:underline">Se connecter</Link>
       </header>
-      <main className="flex-1 px-4 py-6 lg:px-8">
+      <main id="contenu" tabIndex={-1} className="flex-1 px-4 py-6 outline-none lg:px-8">
         {error && <div className="mx-auto max-w-xl"><ErrorBlock message={error} onRetry={() => { setError(null); setNonce((n) => n + 1); }} /></div>}
         {!info && !error && <LoadingBlock rows={4} />}
         {info && !needsRange && (

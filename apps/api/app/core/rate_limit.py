@@ -44,3 +44,10 @@ def client_key(request: Request) -> str:
 
 leads_limiter = RateLimiter(limit=5, window_s=3600)
 public_demo_limiter = RateLimiter(limit=300, window_s=60)
+
+
+# Par utilisateur authentifié : protège les opérations coûteuses (analyse/aperçu/validation d'import, exports CSV).
+imports_limiter = RateLimiter(limit=60, window_s=600)
+exports_limiter = RateLimiter(limit=60, window_s=600)
+
+ALL_LIMITERS = (leads_limiter, public_demo_limiter, imports_limiter, exports_limiter)

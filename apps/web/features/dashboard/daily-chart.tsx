@@ -90,7 +90,7 @@ export function DailyChart({ points }: { points: DailyPoint[] }) {
         <span className="inline-flex items-center gap-1.5"><svg className="size-3"><rect width="12" height="12" fill="url(#hatch)" stroke="var(--color-ink-muted)" /></svg> Incomplète (provisoire partiel)</span>
       </figcaption>
       <details className="text-sm">
-        <summary className="cursor-pointer text-xs font-medium text-accent">Voir les données en tableau</summary>
+        <summary className="cursor-pointer py-1 text-xs font-medium text-accent">Voir les données en tableau</summary>
         <div className="mt-2 max-h-64 overflow-auto rounded-lg border border-line">
           <table className="w-full text-xs">
             <thead className="sticky top-0 bg-canvas text-left text-ink-muted">

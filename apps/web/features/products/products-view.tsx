@@ -61,7 +61,7 @@ export function ProductsView({ store }: { store: Store }) {
               ? <>Contrôle : Σ produits − pub non allouée = <MoneyText value={d.reconciled_store_contribution.value} signed /></>
               : <span className="text-ink-muted">Rapprochement indisponible : {REASON_LABEL[d.reconciled_store_contribution.reason ?? ""] ?? "données incomplètes"}.</span>}
           </p>
-          <div className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
+          <div role="region" aria-label="Produits (défilement horizontal)" tabIndex={0} className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
             <table className="w-full min-w-[900px] text-sm">
               <caption className="sr-only">Rentabilité par produit</caption>
               <thead className="bg-canvas text-left text-xs text-ink-muted">

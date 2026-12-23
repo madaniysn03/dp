@@ -134,7 +134,7 @@ export function OrderDetailView({ store, orderId }: { store: Store; orderId: str
 
       <Card className="p-0">
         <h2 className="px-5 pt-4 text-sm font-semibold">Lignes</h2>
-        <div className="mt-2 overflow-x-auto">
+        <div role="region" aria-label="Lignes de la commande (défilement horizontal)" tabIndex={0} className="mt-2 overflow-x-auto">
           <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-canvas text-left text-xs text-ink-muted">
               <tr>

@@ -3,11 +3,12 @@ from datetime import date
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Depends, Query, status
 from fastapi.responses import Response
 from pydantic import Field, field_validator
 
 from app.api.deps import StoreRead, StoreWrite, UserDb
+from app.core.rate_limit import exports_limiter
 from app.domain.enums import AdChannel
 from app.domain.reconciliation.cod import ReconciliationState
 from app.schemas.common import ApiModel, MoneyIn
@@ -131,8 +132,15 @@ def add_allocation(access: StoreWrite, db: UserDb, settlement_id: uuid.UUID, bod
 # ── Exports ────────────────────────────────────────────────────────────────────
 
 
+def _limit_exports(access: StoreRead) -> None:
+    exports_limiter.hit(str(access.user.id))
+
+
+ExportQuota = Annotated[None, Depends(_limit_exports)]
+
+
 @router.get("/stores/{store_id}/exports/{kind}.csv")
-def export_csv(access: StoreRead, db: UserDb, kind: Literal["orders", "products", "cash", "settlements", "ad-spend"],
+def export_csv(access: StoreRead, _q: ExportQuota, db: UserDb, kind: Literal["orders", "products", "cash", "settlements", "ad-spend"],
                start: Start = None, end: End = None) -> Response:
     period = resolve_period(access.store, start, end)
     body = EXPORTS[kind](db, access, period)

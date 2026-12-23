@@ -47,7 +47,7 @@ export function ImportWizard({ storeId, onCommitted }: { storeId: string; onComm
   const [file, setFile] = useState<File | null>(null);
   const [label, setLabel] = useState("");
   const [opts, setOpts] = useState<Options>({
-    decimal_separator: ",",
+    decimal_separator: ".", // format des modèles CSV ; un mauvais choix est refusé, jamais réinterprété
     date_format: "auto",
     default_source: "boutique",
     encoding: "",
@@ -247,7 +247,7 @@ export function ImportWizard({ storeId, onCommitted }: { storeId: string; onComm
             </div>
 
             <details className="rounded-lg border border-line p-3 text-sm">
-              <summary className="cursor-pointer font-medium">Format du fichier</summary>
+              <summary className="cursor-pointer py-1 font-medium">Format du fichier</summary>
               <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Select label="Séparateur décimal" value={opts.decimal_separator} onChange={(e) => setOpts({ ...opts, decimal_separator: e.target.value as "." | "," })}>
                   <option value=",">Virgule (249,50)</option>
@@ -291,7 +291,7 @@ export function ImportWizard({ storeId, onCommitted }: { storeId: string; onComm
                 </span>
               </Alert>
             )}
-            <div className="overflow-x-auto rounded-lg border border-line">
+            <div role="region" aria-label="Correspondance des colonnes (défilement horizontal)" tabIndex={0} className="overflow-x-auto rounded-lg border border-line">
               <table className="w-full min-w-[640px] text-sm">
                 <caption className="sr-only">Association des champs aux colonnes du fichier</caption>
                 <thead className="bg-canvas text-left text-xs text-ink-muted">

@@ -162,7 +162,7 @@ function DataCard({ store }: { store: Store }) {
       <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-ink-soft">
         <li>Aucune donnée personnelle de vos clients n&apos;est conservée : les colonnes nom, téléphone et adresse sont ignorées à l&apos;import.</li>
         <li>Les fichiers importés ne sont pas stockés : seules les données normalisées le sont ; le fichier brut est supprimé après l&apos;aperçu.</li>
-        <li>Exportez vos données avant suppression depuis <Link href="/app/report" className="text-accent hover:underline">Rapport</Link> (commandes, produits) et <Link href="/app/cash" className="text-accent hover:underline">Trésorerie</Link>.</li>
+        <li>Exportez vos données avant suppression depuis <Link href="/app/report" className="text-accent underline underline-offset-2">Rapport</Link> (commandes, produits) et <Link href="/app/cash" className="text-accent underline underline-offset-2">Trésorerie</Link>.</li>
       </ul>
       <form onSubmit={remove} noValidate className="mt-4 flex flex-col gap-3 rounded-lg border border-negative/30 bg-negative-soft/40 p-4">
         <p className="text-sm"><strong>Supprimer définitivement « {store.name} »</strong> : commandes, produits, imports, dépenses, versements et historique d&apos;audit. Action irréversible.</p>

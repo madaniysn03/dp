@@ -1,7 +1,7 @@
 # COD Profit Tracker
 
 Outil de pilotage de la rentabilité COD (paiement à la livraison) pour e-commerçants marocains.
-**Statut : MVP en construction — étape 1 (fondations) livrée.** Voir [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+**Statut : P0 complet en local (étapes 1 à 7), non déployé.** Voir [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) et le [rapport de tests](docs/test-report.md).
 
 ## Architecture
 
@@ -89,6 +89,35 @@ cd apps/web && npm test && npm run lint && npm run typecheck
 
 Les tests API recréent le schéma de `cod_test` (downgrade/upgrade Alembic) et vident les tables après chaque test.
 Le test `live_auth` utilise le vrai GoTrue local ; il est ignoré si le service est arrêté.
+
+Parcours de bout en bout et accessibilité (Playwright, avec le Chrome installé sur le poste, sans téléchargement de navigateur) :
+
+```bash
+cd apps/web && npm run e2e          # démarre API et web si besoin ; rapport HTML dans playwright-report/
+```
+
+La suite crée un compte de test éphémère dans le GoTrue **local** (refus si `AUTH_ADMIN_URL` n'est pas local), puis le supprime avec ses boutiques.
+
+Mesure de performance (~10 000 commandes fictives, environ 3 minutes), qui réécrit `docs/performance.md` :
+
+```bash
+cd apps/api && RUN_PERF=1 .venv/bin/pytest tests/test_perf.py -s
+```
+
+## Documentation
+
+| Document | Contenu |
+|---|---|
+| [docs/business-rules.md](docs/business-rules.md) | Règles de calcul (résultat, trésorerie, complétude) |
+| [docs/import-guide.md](docs/import-guide.md) | Formats d'import, colonnes, erreurs |
+| [docs/api.md](docs/api.md) | Conventions et routes de l'API |
+| [docs/security.md](docs/security.md) | Mesures en place, limites, reste à faire |
+| [docs/privacy-and-data.md](docs/privacy-and-data.md) | Données collectées ou non, conservation |
+| [docs/deployment.md](docs/deployment.md) | Déploiement, sauvegardes, incident |
+| [docs/performance.md](docs/performance.md) | Mesures sur ~10 000 commandes |
+| [docs/test-report.md](docs/test-report.md) | Résultats des tests, défauts trouvés |
+| [docs/demo-guide.md](docs/demo-guide.md) | Script de démonstration (60–90 s) |
+| [docs/first-client-guide.md](docs/first-client-guide.md) | Accompagnement du premier pilote |
 
 ## Limites actuelles
 

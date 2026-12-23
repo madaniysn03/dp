@@ -151,7 +151,7 @@ export function OrdersView({ store }: { store: Store }) {
           {d.items.length === 0 ? (
             <EmptyBlock title="Aucune commande ne correspond.">Changez la période ou les filtres.</EmptyBlock>
           ) : (
-            <div className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
+            <div role="region" aria-label="Commandes (défilement horizontal)" tabIndex={0} className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
               <table className="w-full min-w-[860px] text-sm">
                 <caption className="sr-only">Liste des commandes</caption>
                 <thead className="bg-canvas text-left text-xs text-ink-muted">

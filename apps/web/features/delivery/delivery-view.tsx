@@ -66,7 +66,7 @@ export function DeliveryView({ store }: { store: Store }) {
         {!c && !carriers.error && <LoadingBlock rows={2} />}
         {c && c.carriers.length === 0 && <EmptyBlock title="Aucune commande sur la période." />}
         {c && c.carriers.length > 0 && (
-          <div className={clsx("overflow-x-auto rounded-[--radius-card] border border-line bg-surface", carriers.loading && "opacity-60")}>
+          <div role="region" aria-label="Transporteurs (défilement horizontal)" tabIndex={0} className={clsx("overflow-x-auto rounded-[--radius-card] border border-line bg-surface", carriers.loading && "opacity-60")}>
             <table className="w-full min-w-[880px] text-sm">
               <thead className="bg-canvas text-left text-xs text-ink-muted">
                 <tr>
@@ -127,7 +127,7 @@ export function DeliveryView({ store }: { store: Store }) {
             {qd.items.length === 0 ? (
               <EmptyBlock title="Rien à traiter sur la période." />
             ) : (
-              <div className={clsx("overflow-x-auto rounded-[--radius-card] border border-line bg-surface", queue.loading && "opacity-60")}>
+              <div role="region" aria-label="Commandes à traiter (défilement horizontal)" tabIndex={0} className={clsx("overflow-x-auto rounded-[--radius-card] border border-line bg-surface", queue.loading && "opacity-60")}>
                 <table className="w-full min-w-[760px] text-sm">
                   <thead className="bg-canvas text-left text-xs text-ink-muted">
                     <tr>

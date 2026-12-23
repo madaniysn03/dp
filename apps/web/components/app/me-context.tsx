@@ -5,7 +5,8 @@ import type { Me, Store } from "@/lib/types";
 
 export type MeContextValue = {
   me: Me;
-  reload: () => Promise<void>;
+  /** Recharge le profil ; renvoie le profil frais, ou null en cas d'échec. */
+  reload: () => Promise<Me | null>;
   /** Boutique affichée : la boutique réelle par défaut, ou l'espace de démonstration privé. */
   activeStore: Store | undefined;
   setActiveStoreId: (id: string) => void;

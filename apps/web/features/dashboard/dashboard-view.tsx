@@ -63,7 +63,7 @@ export function DashboardView({ store }: { store: Store }) {
   const period = periodFromParams(params, store.timezone);
   const { data, stale, error, loading, reload } = useApi<Dashboard>(
     // Le jeu fictif n'a pas d'historique avant sa période : pas de comparaison trompeuse en démo publique.
-    `/stores/${store.id}/dashboard?${periodQuery(period)}${publicDemo ? "&compare=false" : ""}`,
+    `/stores/${store.id}/dashboard?${periodQuery(period)}${publicDemo || store.is_demo ? "&compare=false" : ""}`,
   );
   const d = data ?? stale;
 
@@ -227,7 +227,7 @@ function DashboardBody({ d, store, onChange }: { d: Dashboard; store: Store; onC
           <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
             {Object.entries(s.status_counts).filter(([, n]) => n > 0).map(([k, n]) => (
               <li key={k} className="flex justify-between rounded-md bg-canvas px-3 py-2">
-                <ScopedLink href={`/app/orders?${q}&status=${k}`} className="text-ink-soft hover:text-accent hover:underline">{statusFr(k)}</ScopedLink>
+                <ScopedLink href={`/app/orders?${q}&status=${k}`} className="inline-flex min-h-6 items-center text-ink-soft hover:text-accent hover:underline">{statusFr(k)}</ScopedLink>
                 <span className="tabular font-medium">{n}</span>
               </li>
             ))}

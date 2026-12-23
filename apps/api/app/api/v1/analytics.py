@@ -62,7 +62,7 @@ def list_orders(access: StoreRead, db: UserDb, start: Start = None, end: End = N
                 incomplete: bool = False,
                 sort: Literal["created_desc", "created_asc", "contribution_asc", "contribution_desc"] = "created_desc",
                 page: Annotated[int, Query(ge=1, le=10_000)] = 1,
-                page_size: Annotated[int, Query(ge=1, le=100)] = 50) -> dict[str, Any]:
+                page_size: Annotated[int, Query(ge=1, le=200)] = 50) -> dict[str, Any]:
     period = resolve_period(access.store, start, end)
     return order_svc.list_orders(db, access, period, _filters(status_, carrier, q, product),
                                  incomplete_only=incomplete, sort=sort, page=page, page_size=page_size)

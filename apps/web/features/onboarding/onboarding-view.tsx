@@ -19,6 +19,7 @@ const FEES = [
   ["default_return_fee", "Supplément retour / refus (DH)"],
   ["default_packaging_fee", "Emballage (DH)"],
   ["default_commission", "Commission fixe (DH)"],
+  ["default_other_variable_cost", "Autres frais variables (DH)"],
 ] as const;
 
 export function OnboardingView() {

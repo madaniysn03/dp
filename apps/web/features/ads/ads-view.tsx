@@ -18,6 +18,7 @@ import { moneyToInput, parseMoneyInput } from "@/lib/money-input";
 import { formatDay, periodFromParams, periodQuery } from "@/lib/period";
 import type { Store } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
+import { formatMoney } from "@/lib/format";
 
 type Spend = { id: string; spend_date: string; channel: string; campaign_key: string; sku: string | null; source_reference: string | null; amount: string; origin: "IMPORT" | "MANUAL" };
 type Coverage = { id: string; start: string; end: string; status: string; confirmed_at: string; invalidated_at: string | null; invalidation_reason: string | null };
@@ -123,7 +124,7 @@ export function AdsView({ store }: { store: Store }) {
           {d.items.length === 0 ? (
             <EmptyBlock title="Aucune dépense sur la période.">Importez un export publicitaire ou saisissez une dépense.</EmptyBlock>
           ) : (
-            <div className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
+            <div role="region" aria-label="Dépenses publicitaires (défilement horizontal)" tabIndex={0} className="overflow-x-auto rounded-[--radius-card] border border-line bg-surface">
               <table className="w-full min-w-[720px] text-sm">
                 <caption className="sr-only">Dépenses publicitaires</caption>
                 <thead className="bg-canvas text-left text-xs text-ink-muted">
@@ -184,7 +185,7 @@ function SpendRow({ a, store, onChanged, onError }: { a: Spend; store: Store; on
       <td className="px-3 py-2"><Badge>{a.origin === "IMPORT" ? "Import" : "Saisie"}</Badge></td>
       <td className="px-3 py-2 text-right">
         {edit === null ? (
-          <button className="tabular hover:text-accent hover:underline" onClick={() => setEdit(moneyToInput(a.amount))} aria-label={`Modifier le montant ${a.amount}`}>
+          <button className="tabular hover:text-accent hover:underline" onClick={() => setEdit(moneyToInput(a.amount))} aria-label={`${formatMoney(a.amount)}, modifier le montant`}>
             <MoneyText value={a.amount} />
           </button>
         ) : (
@@ -234,7 +235,7 @@ function NewSpendForm({ store, onCreated }: { store: Store; onCreated: () => voi
   }
   return (
     <details className="rounded-[--radius-card] border border-line bg-surface p-4">
-      <summary className="cursor-pointer text-sm font-semibold">Saisir une dépense</summary>
+      <summary className="cursor-pointer py-1 text-sm font-semibold">Saisir une dépense</summary>
       <form onSubmit={submit} noValidate className="mt-3 flex flex-col gap-3">
         {formError && <Alert variant="error">{formError}</Alert>}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">

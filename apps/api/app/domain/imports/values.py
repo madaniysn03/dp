@@ -35,14 +35,25 @@ def parse_money(raw: str, decimal_separator: str = ".") -> Decimal:
         raise ValueParseError("INVALID_CURRENCY", "Montant dans une autre devise que le MAD.")
     s = _MAD_MARKERS.sub("", s)
     s = s.replace("\u00a0", "").replace("\u202f", "").replace(" ", "")
+    # Un séparateur de milliers n'est accepté que s'il découpe la partie entière en groupes de 3 chiffres :
+    # « 300.00 » lu avec la virgule décimale serait sinon pris pour 30 000 (erreur ×100 silencieuse).
     if decimal_separator == ",":
+        if "." in s:
+            if re.fullmatch(r"-?\d+\.\d{1,2}", s):
+                raise ValueParseError("INVALID_MONEY",
+                                      "Point décimal détecté : choisissez le séparateur décimal « . ».")
+            if not re.fullmatch(r"-?\d{1,3}(\.\d{3})+(,\d+)?", s):
+                raise ValueParseError("INVALID_MONEY", "Montant illisible.")
         if s.count(",") > 1:
             raise ValueParseError("INVALID_MONEY", "Montant illisible.")
         s = s.replace(".", "").replace(",", ".")  # 1.234,50 → 1234.50
     else:
-        if "," in s and "." not in s and re.fullmatch(r"-?\d+,\d{1,2}", s):
-            raise ValueParseError("INVALID_MONEY",
-                                  "Virgule décimale détectée : choisissez le séparateur décimal « , ».")
+        if "," in s:
+            if "." not in s and re.fullmatch(r"-?\d+,\d{1,2}", s):
+                raise ValueParseError("INVALID_MONEY",
+                                      "Virgule décimale détectée : choisissez le séparateur décimal « , ».")
+            if not re.fullmatch(r"-?\d{1,3}(,\d{3})+(\.\d+)?", s):
+                raise ValueParseError("INVALID_MONEY", "Montant illisible.")
         s = s.replace(",", "")  # 1,234.50 → 1234.50
     if not re.fullmatch(r"-?\d+(\.\d+)?", s):
         raise ValueParseError("INVALID_MONEY", "Montant illisible.")

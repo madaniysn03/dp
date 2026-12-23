@@ -1,0 +1,4 @@
+source;order_id;order_line_id;created_at;status;sku;product_name;quantity;unit_sale_price;refund_amount;carrier;tracking_id
+boutique;E2E-1;1;2026-12-10 10:00;Livrée;E2E-S1;Produit E2E;1;300.00;0.00;Transporteur E2E;T-E2E-1
+boutique;E2E-2;1;2026-12-10 11:00;Refusée;E2E-S1;Produit E2E;1;300.00;;Transporteur E2E;T-E2E-2
+boutique;E2E-3;1;2026-12-11 09:00;Livrée;E2E-S1;Produit E2E;2;250.00;0.00;Transporteur E2E;T-E2E-3
