@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Brand } from "@/components/app/brand";
 import { useAuth } from "@/components/app/auth-provider";
+import { DemoBanner, StoreSwitcher } from "@/components/app/store-switcher";
 
 /** Navigation : seules les sections réellement livrées sont listées (pas de lien inerte). */
 const NAV = [
@@ -21,7 +22,7 @@ const NAV = [
   { href: "/app/settings", label: "Paramètres", icon: Settings },
 ];
 
-export function AppShell({ email, storeName, children }: { email: string | null; storeName?: string; children: React.ReactNode }) {
+export function AppShell({ email, children }: { email: string | null; children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { signOut } = useAuth();
@@ -89,7 +90,7 @@ export function AppShell({ email, storeName, children }: { email: string | null;
           >
             <Menu className="size-5" aria-hidden />
           </button>
-          <span className="truncate text-sm font-medium">{storeName ?? "Aucune boutique"}</span>
+          <StoreSwitcher />
           <div className="ml-auto flex items-center gap-3">
             <span className="hidden truncate text-sm text-ink-muted sm:inline">{email}</span>
             <button
@@ -101,6 +102,7 @@ export function AppShell({ email, storeName, children }: { email: string | null;
             </button>
           </div>
         </header>
+        <DemoBanner />
         <main className="flex-1 px-4 py-6 lg:px-8 print:p-0">{children}</main>
       </div>
     </div>

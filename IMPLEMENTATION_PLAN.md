@@ -1,6 +1,6 @@
 # COD Profit Tracker — Plan de réalisation (MVP P0)
 
-Statut : **étapes 1–5 livrées — étape 6 (commercial) à suivre**
+Statut : **étapes 1–6 livrées — étape 7 (durcissement) à suivre**
 Date : 21 décembre 2026
 Source : cahier des charges v1.0 du 21/12/2026
 
@@ -77,7 +77,7 @@ Chaque étape se termine par : tests exécutés, vérification desktop/mobile si
 - Publicité (CRUD, couverture confirmée), livraison (KPI transporteurs, file de résolution), versements (allocations, soldes), rapports et exports CSV, page rapport imprimable.
 - **Validation** : versement reçu → contribution inchangée ; pas de double compte.
 
-### Étape 6 — Commercial
+### Étape 6 — Commercial ✅
 - Landing, démo publique lecture seule, formulaire lead, login, onboarding (démo isolée / données réelles + checklist), paramètres, suppression de boutique.
 
 ### Étape 7 — Durcissement
@@ -106,6 +106,7 @@ XLSX, connecteurs API (Shopify, YouCan, Meta, TikTok, transporteurs), invitation
 | 2026-12-21 | Étape 3 | Imports CSV des 6 types, aperçu/validation idempotents, assistant web ; 102 tests |
 | 2026-12-21 | Étape 4 | Tableau de bord, commandes, produits, paramètres (API + écrans) ; 114 tests |
 | 2026-12-21 | Étape 5 | Publicité, livraison, trésorerie, exports CSV, rapport imprimable ; 121 tests |
+| 2026-12-23 | Étape 6 | Landing, démo publique, leads, onboarding, espace démo privé, suppression de boutique ; 130 tests |
 
 ### Étape 1 — détail
 
@@ -207,4 +208,41 @@ Limites connues :
 - Pas de suppression d'une allocation : on corrige par une allocation négative documentée (historique conservé).
 - Listes plafonnées (1 000 dépenses, 500 rapprochements, 200 commandes dans la file) : l'export CSV donne la totalité.
 - Le rapport imprimable s'appuie sur l'impression du navigateur (pas de génération PDF serveur).
+
+### Étape 6 — détail
+
+Livré :
+- Jeu de démonstration **fictif et déterministe** (`app/services/demo/generator.py`) : 8 produits, 2 transporteurs fictifs, ~350 commandes sur 60 jours, livraisons, publicité, versements et allocations. Aucune donnée client. Chargé par le pipeline d'import réel (aperçu → validation), donc identique au comportement produit. Fichiers dans `fixtures/demo/`.
+- Démo publique : `GET /public/demo` et `GET /public/demo/stores/{id}/…` (tableau de bord, commandes, produits, publicité, livraison, trésorerie). Ce sont les mêmes fonctions de route que l'espace connecté, avec un accès qui n'autorise que l'unique boutique `is_public_demo`, en lecture seule ; aucune route d'écriture n'existe. Débit limité (300 requêtes/min par adresse). La boutique est créée par `python -m app.cli seed-public-demo` (rôle propriétaire), jamais par l'API.
+- Leads : `POST /public/leads`. Validation serveur, consentement obligatoire, champ piège anti-robot, 5 demandes/heure par adresse. Stockage minimal en insertion seule (le rôle applicatif ne peut pas relire). Aucun email simulé. Consultation par `python -m app.cli list-leads`.
+- Espace démo privé : `POST /demo-store` crée un espace de travail et une boutique distincts de la boutique réelle, chargés du jeu fictif. `POST /stores/{id}/demo/reset` le remet à zéro.
+- Suppression : `DELETE /stores/{id}` (propriétaire, nom saisi en confirmation). Elle est transactionnelle et efface les données métier, l'audit, la boutique, l'espace et les appartenances. La boutique démo publique ne peut pas être supprimée par l'API.
+- Web :
+  - landing (`/`) : accroche, aperçu calculé en direct sur la démo fictive, 3 étapes, bénéfices, offre pilote (tarifs indicatifs, contenu seulement), FAQ, formulaire de demande ;
+  - `/demo` : bandeau permanent « fictif », période du jeu par défaut, vues partagées en lecture seule, liens vers les sections absentes neutralisés ;
+  - `/onboarding` : démo ou données réelles, création de boutique avec tarifs par défaut facultatifs ;
+  - sélecteur boutique réelle / démo et bandeau permanent dans l'espace démo ;
+  - liste de démarrage de 5 imports avec modèles CSV sur le tableau de bord ;
+  - paramètres : remise à zéro de la démo, confidentialité, suppression confirmée.
+
+Vérifié :
+- Pytest : 130 tests, dont 9 d'intégration étape 6 :
+  - jeu fictif complet et déterministe ;
+  - démo publique en lecture seule, sans accès à une boutique privée ;
+  - démo indisponible (503) sans chargement ;
+  - espace démo isolé de la boutique réelle et remise à zéro à l'identique ;
+  - suppression sans orphelin dans 16 tables, confirmation obligatoire, refus pour un tiers ;
+  - leads (validation, consentement, piège, débit limité, illisibles par le rôle applicatif).
+- Vitest : 11 tests, dont la réécriture des liens de la démo.
+- Navigateur, en 1280 px et 375 px sans débordement :
+  - landing avec aperçu, `/demo` (vue d'ensemble, commandes, commande, produit, livraison, trésorerie) sans aucune action d'écriture ;
+  - onboarding → espace démo → bandeau → remise à zéro (mêmes chiffres, résultat après publicité calculé) → retour à la boutique réelle (liste de démarrage) ;
+  - demande d'accès (erreurs affichées, puis enregistrement lu par la CLI) ;
+  - suppression de l'espace démo de test.
+
+Limites connues :
+- Limitation de débit en mémoire : valable pour une seule instance ; derrière un proxy, l'adresse cliente doit venir d'un proxy de confiance (`--proxy-headers`).
+- Le jeu fictif de la démo publique est figé à sa date de chargement : relancer `seed-public-demo` pour le rafraîchir (tâche planifiée à prévoir en production).
+- Pas d'interface d'administration des leads (CLI seulement) ni de changement d'état depuis l'application.
+- La suppression est définitive et immédiate (pas de corbeille ni de délai de rétractation) ; les sauvegardes éventuelles de la base suivent leur propre durée de conservation, à documenter au déploiement.
 

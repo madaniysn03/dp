@@ -61,6 +61,25 @@ cd apps/api && .venv/bin/python -m app.cli create-pilot-user --email pilote@exem
 
 En production Supabase : définir `AUTH_ADMIN_URL=https://<projet>.supabase.co/auth/v1` et `AUTH_SERVICE_ROLE_KEY` (clé secrète, uniquement sur le poste de l'exploitant).
 
+## Démonstration publique et demandes d'accès
+
+La démo publique (`/demo`, sans connexion, lecture seule) lit l'unique boutique `is_public_demo`, chargée avec un jeu **entièrement fictif** par le pipeline d'import réel :
+
+```bash
+cd apps/api && .venv/bin/python -m app.cli seed-public-demo          # 60 jours avant aujourd'hui
+cd apps/api && .venv/bin/python -m app.cli seed-public-demo --anchor 2026-12-21
+```
+
+Relancer la commande recharge la démo (mêmes données pour une même date). Les fichiers du jeu fictif sont dans `fixtures/demo/` (`python -m app.cli write-demo-fixtures`).
+
+Les demandes d'accès pilote de la landing sont seulement enregistrées (aucun email n'est envoyé). Le rôle applicatif ne peut pas les relire ; l'exploitant les consulte avec le rôle propriétaire :
+
+```bash
+cd apps/api && .venv/bin/python -m app.cli list-leads --state NEW > leads.csv
+```
+
+Ces deux commandes exigent `DATABASE_OWNER_URL` ; elles ne passent jamais par l'API.
+
 ## Tests
 
 ```bash

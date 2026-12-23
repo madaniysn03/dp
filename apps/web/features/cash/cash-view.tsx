@@ -1,8 +1,8 @@
 "use client";
 
+import { ScopedLink, useScope } from "@/lib/scope";
 import clsx from "clsx";
 import { Download } from "lucide-react";
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { PeriodPicker } from "@/components/app/period-picker";
@@ -38,6 +38,7 @@ const STATE: Record<string, { label: string; tone: "positive" | "warning" | "neg
 const BASIS: Record<string, string> = { OVERRIDE: "saisi", COLLECTED: "collecté − retenues", ESTIMATED: "estimé", UNKNOWN: "inconnu" };
 
 export function CashView({ store }: { store: Store }) {
+  const { readOnly } = useScope();
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -64,8 +65,8 @@ export function CashView({ store }: { store: Store }) {
         </div>
         <div className="flex flex-wrap items-end gap-2">
           <PeriodPicker timeZone={store.timezone} />
-          <Button variant="secondary" className="h-9" onClick={() => download(`/stores/${store.id}/exports/cash.csv?${pq}`, `tresorerie-${period.start}_${period.end}.csv`)}><Download className="size-4" aria-hidden /> Rapprochement CSV</Button>
-          <Button variant="secondary" className="h-9" onClick={() => download(`/stores/${store.id}/exports/settlements.csv?${pq}`, `versements-${period.start}_${period.end}.csv`)}><Download className="size-4" aria-hidden /> Versements CSV</Button>
+          {!readOnly && <Button variant="secondary" className="h-9" onClick={() => download(`/stores/${store.id}/exports/cash.csv?${pq}`, `tresorerie-${period.start}_${period.end}.csv`)}><Download className="size-4" aria-hidden /> Rapprochement CSV</Button>}
+          {!readOnly && <Button variant="secondary" className="h-9" onClick={() => download(`/stores/${store.id}/exports/settlements.csv?${pq}`, `versements-${period.start}_${period.end}.csv`)}><Download className="size-4" aria-hidden /> Versements CSV</Button>}
         </div>
       </header>
       {error && <ErrorBlock message={error} onRetry={reload} />}
@@ -84,7 +85,7 @@ export function CashView({ store }: { store: Store }) {
             <div className="flex flex-wrap items-end justify-between gap-2">
               <h2 id="settlements-title" className="text-base font-semibold">Versements reçus sur la période ({formatMoney(d.settlements_total)})</h2>
             </div>
-            <NewSettlement store={store} onCreated={reload} />
+            {!readOnly && <NewSettlement store={store} onCreated={reload} />}
             {d.settlements.length === 0 ? (
               <EmptyBlock title="Aucun versement sur la période." />
             ) : (
@@ -126,7 +127,7 @@ export function CashView({ store }: { store: Store }) {
                   <tbody>
                     {d.orders.items.map((r) => (
                       <tr key={r.id} className="border-t border-line align-top">
-                        <td className="px-3 py-2"><Link href={`/app/orders/${r.id}`} className="font-medium text-accent hover:underline">{r.external_order_id}</Link></td>
+                        <td className="px-3 py-2"><ScopedLink href={`/app/orders/${r.id}`} className="font-medium text-accent hover:underline">{r.external_order_id}</ScopedLink></td>
                         <td className="px-3 py-2">{STATUS_LABEL[r.status]}</td>
                         <td className="px-3 py-2 text-ink-soft">{r.carrier ?? "—"}</td>
                         <td className="px-3 py-2 text-right"><MoneyText value={r.expected} /><span className="block text-xs text-ink-muted">{BASIS[r.expected_basis]}</span></td>
@@ -191,6 +192,7 @@ function SettlementRows({ s, store, open, onToggle, onChanged }: { s: Settlement
 }
 
 function SettlementPanel({ id, store, onChanged }: { id: string; store: Store; onChanged: () => void }) {
+  const { readOnly } = useScope();
   const { data, error, reload } = useApi<SettlementDetail>(`/stores/${store.id}/settlements/${id}`);
   const [order, setOrder] = useState("");
   const [amount, setAmount] = useState("");
@@ -239,7 +241,7 @@ function SettlementPanel({ id, store, onChanged }: { id: string; store: Store; o
         <ul className="flex flex-col gap-1 text-sm">
           {data.allocations.map((a) => (
             <li key={a.id} className="flex flex-wrap justify-between gap-2">
-              <span><Link href={`/app/orders/${a.order_id}`} className="text-accent hover:underline">{a.external_order_id}</Link>{a.is_correction && <Badge tone="warning">correction</Badge>}{a.note && <span className="text-xs text-ink-muted"> · {a.note}</span>}</span>
+              <span><ScopedLink href={`/app/orders/${a.order_id}`} className="text-accent hover:underline">{a.external_order_id}</ScopedLink>{a.is_correction && <Badge tone="warning">correction</Badge>}{a.note && <span className="text-xs text-ink-muted"> · {a.note}</span>}</span>
               <MoneyText value={a.amount} signed />
             </li>
           ))}
@@ -247,7 +249,7 @@ function SettlementPanel({ id, store, onChanged }: { id: string; store: Store; o
       ) : (
         <p className="text-sm text-ink-muted">Aucune allocation.</p>
       )}
-      {data.unallocated !== "0.00" || correction ? (
+      {readOnly ? null : data.unallocated !== "0.00" || correction ? (
         <form onSubmit={submit} noValidate className="flex flex-col gap-2 rounded-lg border border-line bg-surface p-3">
           <p className="text-xs text-ink-muted">Disponible : {formatMoney(data.unallocated)}. Une allocation ne peut pas dépasser le montant disponible.</p>
           {formError && <Alert variant="error">{formError}</Alert>}

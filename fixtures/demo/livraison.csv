@@ -1,0 +1,277 @@
+order_id;tracking_id;carrier;status;event_date;outbound_fee;return_fee;delivered_at;collected_amount;withheld_fees;goods_recovered
+DEMO-1001;DTRK1001;Transporteur Beta (fictif);Livrée;2026-10-25 20:00;35.00;0.00;2026-10-25 20:00;189.00;35.00;
+DEMO-1002;DTRK1002;Transporteur Beta (fictif);Refusée;2026-10-24 20:45;35.00;15.00;;;50.00;oui
+DEMO-1003;DTRK1003;Transporteur Beta (fictif);Livrée;2026-10-25 15:45;35.00;0.00;2026-10-25 15:45;249.00;35.00;
+DEMO-1004;DTRK1004;Transporteur Beta (fictif);Livrée;2026-10-25 09:30;35.00;0.00;2026-10-25 09:30;438.00;35.00;
+DEMO-1005;DTRK1005;Transporteur Beta (fictif);Livrée;2026-10-24 16:45;35.00;0.00;2026-10-24 16:45;199.00;35.00;
+DEMO-1006;DTRK1006;Transporteur Beta (fictif);Livrée;2026-10-26 20:30;35.00;0.00;2026-10-26 20:30;378.00;35.00;
+DEMO-1007;DTRK1007;Transporteur Alpha (fictif);Livrée;2026-10-25 01:15;30.00;0.00;2026-10-25 01:15;189.00;30.00;
+DEMO-1008;DTRK1008;Transporteur Beta (fictif);Refusée;2026-10-25 15:45;35.00;15.00;;;50.00;oui
+DEMO-1009;DTRK1009;Transporteur Beta (fictif);Livrée;2026-10-26 19:45;35.00;0.00;2026-10-26 19:45;129.00;35.00;
+DEMO-1011;DTRK1011;Transporteur Beta (fictif);Livrée;2026-10-25 17:15;35.00;0.00;2026-10-25 17:15;249.00;35.00;
+DEMO-1012;DTRK1012;Transporteur Beta (fictif);Livrée;2026-10-26 16:45;35.00;0.00;2026-10-26 16:45;498.00;35.00;
+DEMO-1013;DTRK1013;Transporteur Alpha (fictif);Livrée;2026-10-25 15:45;30.00;0.00;2026-10-25 15:45;99.00;30.00;
+DEMO-1014;DTRK1014;Transporteur Beta (fictif);Livrée;2026-10-27 16:45;35.00;0.00;2026-10-27 16:45;448.00;35.00;
+DEMO-1015;DTRK1015;Transporteur Alpha (fictif);Refusée;2026-10-29 00:30;30.00;10.00;;;40.00;oui
+DEMO-1016;DTRK1016;Transporteur Beta (fictif);Refusée;2026-10-28 23:15;35.00;15.00;;;50.00;oui
+DEMO-1017;DTRK1017;Transporteur Alpha (fictif);Livrée;2026-10-28 04:15;30.00;0.00;2026-10-28 04:15;189.00;30.00;
+DEMO-1018;DTRK1018;Transporteur Beta (fictif);Retour après livraison;2026-10-27 08:00;35.00;15.00;2026-10-27 08:00;298.00;50.00;oui
+DEMO-1019;DTRK1019;Transporteur Beta (fictif);Livrée;2026-10-27 16:30;35.00;0.00;2026-10-27 16:30;99.00;35.00;
+DEMO-1020;DTRK1020;Transporteur Alpha (fictif);Livrée;2026-10-28 14:30;30.00;0.00;2026-10-28 14:30;199.00;30.00;
+DEMO-1021;DTRK1021;Transporteur Alpha (fictif);Refusée;2026-10-29 08:00;30.00;10.00;;;40.00;oui
+DEMO-1022;DTRK1022;Transporteur Alpha (fictif);Livrée;2026-10-29 12:15;30.00;0.00;2026-10-29 12:15;199.00;30.00;
+DEMO-1023;DTRK1023;Transporteur Alpha (fictif);Livrée;2026-10-28 14:45;30.00;0.00;2026-10-28 14:45;349.00;30.00;
+DEMO-1024;DTRK1024;Transporteur Beta (fictif);Refusée;2026-10-29 14:30;35.00;15.00;;;50.00;oui
+DEMO-1025;DTRK1025;Transporteur Alpha (fictif);Livrée;2026-10-28 08:30;30.00;0.00;2026-10-28 08:30;189.00;30.00;
+DEMO-1026;DTRK1026;Transporteur Beta (fictif);Livrée;2026-10-28 22:15;35.00;0.00;2026-10-28 22:15;129.00;35.00;
+DEMO-1027;DTRK1027;Transporteur Beta (fictif);Livrée;2026-10-30 15:00;35.00;0.00;2026-10-30 15:00;129.00;35.00;
+DEMO-1028;DTRK1028;Transporteur Beta (fictif);Refusée;2026-10-28 15:00;35.00;15.00;;;50.00;oui
+DEMO-1029;DTRK1029;Transporteur Beta (fictif);Refusée;2026-10-31 14:00;35.00;15.00;;;50.00;oui
+DEMO-1030;DTRK1030;Transporteur Alpha (fictif);Livrée;2026-10-30 03:45;30.00;0.00;2026-10-30 03:45;249.00;30.00;
+DEMO-1031;DTRK1031;Transporteur Beta (fictif);Livrée;2026-10-29 16:30;35.00;0.00;2026-10-29 16:30;99.00;35.00;
+DEMO-1032;DTRK1032;Transporteur Beta (fictif);Livrée;2026-10-31 21:00;35.00;0.00;2026-10-31 21:00;249.00;35.00;
+DEMO-1033;DTRK1033;Transporteur Alpha (fictif);Refusée;2026-11-01 00:00;30.00;10.00;;;40.00;oui
+DEMO-1034;DTRK1034;Transporteur Alpha (fictif);Livrée;2026-10-30 14:45;30.00;0.00;2026-10-30 14:45;199.00;30.00;
+DEMO-1036;DTRK1036;Transporteur Beta (fictif);Livrée;2026-10-31 12:00;35.00;0.00;2026-10-31 12:00;189.00;35.00;
+DEMO-1038;DTRK1038;Transporteur Beta (fictif);Livrée;2026-10-30 21:30;35.00;0.00;2026-10-30 21:30;99.00;35.00;
+DEMO-1039;DTRK1039;Transporteur Beta (fictif);Refusée;2026-11-01 19:45;35.00;15.00;;;50.00;oui
+DEMO-1040;DTRK1040;Transporteur Beta (fictif);Livrée;2026-11-01 01:00;35.00;0.00;2026-11-01 01:00;328.00;35.00;
+DEMO-1041;DTRK1041;Transporteur Alpha (fictif);Livrée;2026-11-01 19:15;30.00;0.00;2026-11-01 19:15;189.00;30.00;
+DEMO-1042;DTRK1042;Transporteur Alpha (fictif);Livrée;2026-11-01 16:00;30.00;0.00;2026-11-01 16:00;299.00;30.00;
+DEMO-1043;DTRK1043;Transporteur Alpha (fictif);Refusée;2026-10-31 15:30;30.00;10.00;;;40.00;oui
+DEMO-1044;DTRK1044;Transporteur Beta (fictif);Livrée;2026-10-31 19:30;35.00;0.00;2026-10-31 19:30;189.00;35.00;
+DEMO-1045;DTRK1045;Transporteur Beta (fictif);Livrée;2026-11-03 22:15;35.00;0.00;2026-11-03 22:15;598.00;35.00;
+DEMO-1046;DTRK1046;Transporteur Beta (fictif);Livrée;2026-11-01 09:30;35.00;0.00;2026-11-01 09:30;249.00;35.00;
+DEMO-1047;DTRK1047;Transporteur Beta (fictif);Livrée;2026-11-02 12:00;35.00;0.00;2026-11-02 12:00;199.00;35.00;
+DEMO-1048;DTRK1048;Transporteur Alpha (fictif);Livrée;2026-11-02 03:30;30.00;0.00;2026-11-02 03:30;129.00;30.00;
+DEMO-1049;DTRK1049;Transporteur Beta (fictif);Livrée;2026-11-04 17:15;35.00;0.00;2026-11-04 17:15;299.00;35.00;
+DEMO-1050;DTRK1050;Transporteur Beta (fictif);Livrée;2026-11-03 16:15;35.00;0.00;2026-11-03 16:15;249.00;35.00;
+DEMO-1051;DTRK1051;Transporteur Beta (fictif);Livrée;2026-11-03 13:15;35.00;0.00;2026-11-03 13:15;199.00;35.00;
+DEMO-1052;DTRK1052;Transporteur Beta (fictif);Refusée;2026-11-02 16:45;35.00;15.00;;;50.00;oui
+DEMO-1053;DTRK1053;Transporteur Beta (fictif);Refusée;2026-11-03 18:45;35.00;15.00;;;50.00;oui
+DEMO-1054;DTRK1054;Transporteur Alpha (fictif);Livrée;2026-11-03 18:30;30.00;0.00;2026-11-03 18:30;478.00;30.00;
+DEMO-1055;DTRK1055;Transporteur Beta (fictif);Livrée;2026-11-04 17:45;35.00;0.00;2026-11-04 17:45;378.00;35.00;
+DEMO-1056;DTRK1056;Transporteur Alpha (fictif);Livrée;2026-11-04 22:00;30.00;0.00;2026-11-04 22:00;129.00;30.00;
+DEMO-1057;DTRK1057;Transporteur Beta (fictif);Refusée;2026-11-04 10:15;35.00;15.00;;;50.00;oui
+DEMO-1058;DTRK1058;Transporteur Beta (fictif);Livrée;2026-11-03 11:45;35.00;0.00;2026-11-03 11:45;399.00;35.00;
+DEMO-1059;DTRK1059;Transporteur Alpha (fictif);Livrée;2026-11-05 18:15;30.00;0.00;2026-11-05 18:15;99.00;30.00;
+DEMO-1061;DTRK1061;Transporteur Beta (fictif);Livrée;2026-11-05 13:45;35.00;0.00;2026-11-05 13:45;249.00;35.00;
+DEMO-1062;DTRK1062;Transporteur Alpha (fictif);Livrée;2026-11-07 21:30;30.00;0.00;2026-11-07 21:30;99.00;30.00;
+DEMO-1063;DTRK1063;Transporteur Beta (fictif);Livrée;2026-11-07 17:15;35.00;0.00;2026-11-07 17:15;299.00;35.00;
+DEMO-1064;DTRK1064;Transporteur Alpha (fictif);Livrée;2026-11-06 02:15;30.00;0.00;2026-11-06 02:15;299.00;30.00;
+DEMO-1065;DTRK1065;Transporteur Beta (fictif);Livrée;2026-11-07 23:45;35.00;0.00;2026-11-07 23:45;299.00;35.00;
+DEMO-1066;DTRK1066;Transporteur Alpha (fictif);Livrée;2026-11-05 16:15;30.00;0.00;2026-11-05 16:15;498.00;30.00;
+DEMO-1067;DTRK1067;Transporteur Alpha (fictif);Refusée;2026-11-07 14:30;30.00;10.00;;;40.00;oui
+DEMO-1068;DTRK1068;Transporteur Alpha (fictif);Livrée;2026-11-06 22:15;30.00;0.00;2026-11-06 22:15;129.00;30.00;
+DEMO-1069;DTRK1069;Transporteur Beta (fictif);Refusée;2026-11-07 03:00;35.00;15.00;;;50.00;oui
+DEMO-1070;DTRK1070;Transporteur Alpha (fictif);Livrée;2026-11-07 15:30;30.00;0.00;2026-11-07 15:30;258.00;30.00;
+DEMO-1071;DTRK1071;Transporteur Alpha (fictif);Livrée;2026-11-06 22:00;30.00;0.00;2026-11-06 22:00;199.00;30.00;
+DEMO-1072;DTRK1072;Transporteur Beta (fictif);Livrée;2026-11-07 17:30;35.00;0.00;2026-11-07 17:30;299.00;35.00;
+DEMO-1073;DTRK1073;Transporteur Alpha (fictif);Livrée;2026-11-08 13:45;30.00;0.00;2026-11-08 13:45;99.00;30.00;
+DEMO-1074;DTRK1074;Transporteur Alpha (fictif);Livrée;2026-11-06 17:15;30.00;0.00;2026-11-06 17:15;299.00;30.00;
+DEMO-1075;DTRK1075;Transporteur Beta (fictif);Livrée;2026-11-07 15:30;35.00;0.00;2026-11-07 15:30;199.00;35.00;
+DEMO-1076;DTRK1076;Transporteur Alpha (fictif);Livrée;2026-11-07 21:15;30.00;0.00;2026-11-07 21:15;99.00;30.00;
+DEMO-1077;DTRK1077;Transporteur Beta (fictif);Retour après livraison;2026-11-09 20:30;35.00;15.00;2026-11-09 20:30;448.00;50.00;oui
+DEMO-1078;DTRK1078;Transporteur Alpha (fictif);Livrée;2026-11-09 23:00;30.00;0.00;2026-11-09 23:00;299.00;30.00;
+DEMO-1080;DTRK1080;Transporteur Beta (fictif);Livrée;2026-11-09 13:00;35.00;0.00;2026-11-09 13:00;528.00;35.00;
+DEMO-1081;DTRK1081;Transporteur Beta (fictif);Refusée;2026-11-10 17:30;35.00;15.00;;;50.00;oui
+DEMO-1082;DTRK1082;Transporteur Beta (fictif);Livrée;2026-11-09 14:15;35.00;0.00;2026-11-09 14:15;199.00;35.00;
+DEMO-1083;DTRK1083;Transporteur Beta (fictif);Livrée;2026-11-08 17:45;35.00;0.00;2026-11-08 17:45;399.00;35.00;
+DEMO-1084;DTRK1084;Transporteur Beta (fictif);Retour après livraison;2026-11-09 00:45;35.00;15.00;2026-11-09 00:45;189.00;50.00;oui
+DEMO-1085;DTRK1085;Transporteur Alpha (fictif);Livrée;2026-11-10 16:15;30.00;0.00;2026-11-10 16:15;199.00;30.00;
+DEMO-1086;DTRK1086;Transporteur Alpha (fictif);Refusée;2026-11-09 13:15;30.00;10.00;;;40.00;oui
+DEMO-1087;DTRK1087;Transporteur Alpha (fictif);Livrée;2026-11-11 22:45;30.00;0.00;2026-11-11 22:45;538.00;30.00;
+DEMO-1089;DTRK1089;Transporteur Beta (fictif);Livrée;2026-11-13 02:30;35.00;0.00;2026-11-13 02:30;299.00;35.00;
+DEMO-1090;DTRK1090;Transporteur Alpha (fictif);Livrée;2026-11-10 15:00;30.00;0.00;2026-11-10 15:00;698.00;30.00;
+DEMO-1091;DTRK1091;Transporteur Beta (fictif);Refusée;2026-11-12 17:00;35.00;15.00;;;50.00;oui
+DEMO-1092;DTRK1092;Transporteur Alpha (fictif);Refusée;2026-11-13 21:00;30.00;10.00;;;40.00;oui
+DEMO-1093;DTRK1093;Transporteur Alpha (fictif);Refusée;2026-11-11 23:30;30.00;10.00;;;40.00;oui
+DEMO-1095;DTRK1095;Transporteur Alpha (fictif);Livrée;2026-11-13 13:15;30.00;0.00;2026-11-13 13:15;249.00;30.00;
+DEMO-1096;DTRK1096;Transporteur Alpha (fictif);Livrée;2026-11-12 11:45;30.00;0.00;2026-11-12 11:45;798.00;30.00;
+DEMO-1097;DTRK1097;Transporteur Beta (fictif);Refusée;2026-11-13 15:45;35.00;15.00;;;50.00;oui
+DEMO-1099;DTRK1099;Transporteur Beta (fictif);Refusée;2026-11-12 12:45;35.00;15.00;;;50.00;non
+DEMO-1100;DTRK1100;Transporteur Beta (fictif);Refusée;2026-11-13 22:45;35.00;15.00;;;50.00;oui
+DEMO-1101;DTRK1101;Transporteur Beta (fictif);Livrée;2026-11-14 17:30;35.00;0.00;2026-11-14 17:30;99.00;35.00;
+DEMO-1102;DTRK1102;Transporteur Alpha (fictif);Refusée;2026-11-14 15:30;30.00;10.00;;;40.00;oui
+DEMO-1103;DTRK1103;Transporteur Beta (fictif);Livrée;2026-11-15 20:45;35.00;0.00;2026-11-15 20:45;129.00;35.00;
+DEMO-1104;DTRK1104;Transporteur Alpha (fictif);Livrée;2026-11-16 01:30;30.00;0.00;2026-11-16 01:30;189.00;30.00;
+DEMO-1105;DTRK1105;Transporteur Alpha (fictif);Livrée;2026-11-14 12:45;30.00;0.00;2026-11-14 12:45;349.00;30.00;
+DEMO-1106;DTRK1106;Transporteur Beta (fictif);Livrée;2026-11-16 03:00;35.00;0.00;2026-11-16 03:00;299.00;35.00;
+DEMO-1107;DTRK1107;Transporteur Alpha (fictif);Refusée;2026-11-14 16:00;30.00;10.00;;;40.00;oui
+DEMO-1108;DTRK1108;Transporteur Alpha (fictif);Refusée;2026-11-15 19:15;30.00;10.00;;;40.00;oui
+DEMO-1109;DTRK1109;Transporteur Alpha (fictif);Livrée;2026-11-15 22:00;30.00;0.00;2026-11-15 22:00;189.00;30.00;
+DEMO-1110;DTRK1110;Transporteur Beta (fictif);Livrée;2026-11-16 17:15;35.00;0.00;2026-11-16 17:15;199.00;35.00;
+DEMO-1111;DTRK1111;Transporteur Alpha (fictif);Livrée;2026-11-16 11:45;30.00;0.00;2026-11-16 11:45;199.00;30.00;
+DEMO-1112;DTRK1112;Transporteur Alpha (fictif);Refusée;2026-11-17 09:45;30.00;10.00;;;40.00;oui
+DEMO-1113;DTRK1113;Transporteur Alpha (fictif);Refusée;2026-11-17 02:15;30.00;10.00;;;40.00;oui
+DEMO-1114;DTRK1114;Transporteur Alpha (fictif);Livrée;2026-11-18 16:00;30.00;0.00;2026-11-18 16:00;129.00;30.00;
+DEMO-1115;DTRK1115;Transporteur Alpha (fictif);Refusée;2026-11-17 19:45;30.00;10.00;;;40.00;oui
+DEMO-1116;DTRK1116;Transporteur Alpha (fictif);Livrée;2026-11-17 19:45;30.00;0.00;2026-11-17 19:45;299.00;30.00;
+DEMO-1117;DTRK1117;Transporteur Alpha (fictif);Livrée;2026-11-18 03:15;30.00;0.00;2026-11-18 03:15;129.00;30.00;
+DEMO-1118;DTRK1118;Transporteur Beta (fictif);Livrée;2026-11-19 20:45;35.00;0.00;2026-11-19 20:45;129.00;35.00;
+DEMO-1119;DTRK1119;Transporteur Beta (fictif);Retour après livraison;2026-11-18 13:00;35.00;15.00;2026-11-18 13:00;399.00;50.00;oui
+DEMO-1122;DTRK1122;Transporteur Alpha (fictif);Refusée;2026-11-18 18:15;30.00;10.00;;;40.00;oui
+DEMO-1123;DTRK1123;Transporteur Beta (fictif);Livrée;2026-11-19 10:15;35.00;0.00;2026-11-19 10:15;199.00;35.00;
+DEMO-1124;DTRK1124;Transporteur Beta (fictif);Livrée;2026-11-18 15:00;35.00;0.00;2026-11-18 15:00;388.00;35.00;
+DEMO-1125;DTRK1125;Transporteur Alpha (fictif);Livrée;2026-11-20 10:45;30.00;0.00;2026-11-20 10:45;99.00;30.00;
+DEMO-1126;DTRK1126;Transporteur Beta (fictif);Refusée;2026-11-20 00:00;35.00;15.00;;;50.00;oui
+DEMO-1127;DTRK1127;Transporteur Alpha (fictif);Livrée;2026-11-19 20:30;30.00;0.00;2026-11-19 20:30;428.00;30.00;
+DEMO-1128;DTRK1128;Transporteur Alpha (fictif);Livrée;2026-11-19 17:00;30.00;0.00;2026-11-19 17:00;249.00;30.00;
+DEMO-1129;DTRK1129;Transporteur Alpha (fictif);Livrée;2026-11-19 20:15;30.00;0.00;2026-11-19 20:15;349.00;30.00;
+DEMO-1130;DTRK1130;Transporteur Beta (fictif);Livrée;2026-11-20 00:00;35.00;0.00;2026-11-20 00:00;199.00;35.00;
+DEMO-1131;DTRK1131;Transporteur Beta (fictif);Livrée;2026-11-21 15:00;35.00;0.00;2026-11-21 15:00;99.00;35.00;
+DEMO-1132;DTRK1132;Transporteur Beta (fictif);Livrée;2026-11-19 23:15;35.00;0.00;2026-11-19 23:15;399.00;35.00;
+DEMO-1133;DTRK1133;Transporteur Alpha (fictif);Livrée;2026-11-20 13:30;30.00;0.00;2026-11-20 13:30;299.00;30.00;
+DEMO-1134;DTRK1134;Transporteur Alpha (fictif);Livrée;2026-11-21 20:00;30.00;0.00;2026-11-21 20:00;99.00;30.00;
+DEMO-1135;DTRK1135;Transporteur Alpha (fictif);Livrée;2026-11-20 12:30;30.00;0.00;2026-11-20 12:30;249.00;30.00;
+DEMO-1136;DTRK1136;Transporteur Beta (fictif);Livrée;2026-11-22 19:15;35.00;0.00;2026-11-22 19:15;299.00;35.00;
+DEMO-1137;DTRK1137;Transporteur Alpha (fictif);Livrée;2026-11-22 22:30;30.00;0.00;2026-11-22 22:30;189.00;30.00;
+DEMO-1138;DTRK1138;Transporteur Beta (fictif);Livrée;2026-11-21 21:00;35.00;0.00;2026-11-21 21:00;258.00;35.00;
+DEMO-1139;DTRK1139;Transporteur Alpha (fictif);Refusée;2026-11-21 15:15;30.00;10.00;;;40.00;oui
+DEMO-1140;DTRK1140;Transporteur Alpha (fictif);Livrée;2026-11-20 18:15;30.00;0.00;2026-11-20 18:15;249.00;30.00;
+DEMO-1141;DTRK1141;Transporteur Beta (fictif);Livrée;2026-11-22 17:15;35.00;0.00;2026-11-22 17:15;199.00;35.00;
+DEMO-1142;DTRK1142;Transporteur Beta (fictif);Livrée;2026-11-20 23:45;35.00;0.00;2026-11-20 23:45;249.00;35.00;
+DEMO-1143;DTRK1143;Transporteur Beta (fictif);Livrée;2026-11-21 23:15;35.00;0.00;2026-11-21 23:15;129.00;35.00;
+DEMO-1144;DTRK1144;Transporteur Alpha (fictif);Livrée;2026-11-21 22:30;30.00;0.00;2026-11-21 22:30;349.00;30.00;
+DEMO-1145;DTRK1145;Transporteur Alpha (fictif);Livrée;2026-11-24 04:30;30.00;0.00;2026-11-24 04:30;129.00;30.00;
+DEMO-1146;DTRK1146;Transporteur Alpha (fictif);Livrée;2026-11-22 00:00;30.00;0.00;2026-11-22 00:00;249.00;30.00;
+DEMO-1147;DTRK1147;Transporteur Beta (fictif);Refusée;2026-11-21 23:30;35.00;15.00;;;50.00;oui
+DEMO-1148;DTRK1148;Transporteur Beta (fictif);Livrée;2026-11-23 22:30;35.00;0.00;2026-11-23 22:30;99.00;35.00;
+DEMO-1149;DTRK1149;Transporteur Beta (fictif);Livrée;2026-11-22 02:45;35.00;0.00;2026-11-22 02:45;249.00;35.00;
+DEMO-1150;DTRK1150;Transporteur Beta (fictif);Livrée;2026-11-22 23:30;35.00;0.00;2026-11-22 23:30;199.00;35.00;
+DEMO-1151;DTRK1151;Transporteur Alpha (fictif);Livrée;2026-11-23 21:00;30.00;0.00;2026-11-23 21:00;299.00;30.00;
+DEMO-1152;DTRK1152;Transporteur Alpha (fictif);Refusée;2026-11-22 21:00;30.00;10.00;;;40.00;oui
+DEMO-1153;DTRK1153;Transporteur Alpha (fictif);Livrée;2026-11-23 14:00;30.00;0.00;2026-11-23 14:00;498.00;30.00;
+DEMO-1154;DTRK1154;Transporteur Alpha (fictif);Refusée;2026-11-24 01:45;30.00;10.00;;;40.00;oui
+DEMO-1156;DTRK1156;Transporteur Alpha (fictif);Livrée;2026-11-24 12:15;30.00;0.00;2026-11-24 12:15;199.00;30.00;
+DEMO-1157;DTRK1157;Transporteur Beta (fictif);Livrée;2026-11-25 15:15;35.00;0.00;2026-11-25 15:15;447.00;35.00;
+DEMO-1158;DTRK1158;Transporteur Beta (fictif);Livrée;2026-11-26 20:00;35.00;0.00;2026-11-26 20:00;189.00;35.00;
+DEMO-1159;DTRK1159;Transporteur Alpha (fictif);Refusée;2026-11-24 20:00;30.00;10.00;;;40.00;oui
+DEMO-1160;DTRK1160;Transporteur Beta (fictif);Livrée;2026-11-26 09:30;35.00;0.00;2026-11-26 09:30;448.00;35.00;
+DEMO-1161;DTRK1161;Transporteur Beta (fictif);Retour après livraison;2026-11-27 00:00;35.00;15.00;2026-11-27 00:00;258.00;50.00;oui
+DEMO-1162;DTRK1162;Transporteur Beta (fictif);Livrée;2026-11-27 12:45;35.00;0.00;2026-11-27 12:45;349.00;35.00;
+DEMO-1163;DTRK1163;Transporteur Alpha (fictif);Livrée;2026-11-27 11:30;30.00;0.00;2026-11-27 11:30;299.00;30.00;
+DEMO-1164;DTRK1164;Transporteur Alpha (fictif);Livrée;2026-11-26 02:45;30.00;0.00;2026-11-26 02:45;199.00;30.00;
+DEMO-1165;DTRK1165;Transporteur Alpha (fictif);Livrée;2026-11-27 10:15;30.00;0.00;2026-11-27 10:15;399.00;30.00;
+DEMO-1166;DTRK1166;Transporteur Alpha (fictif);Livrée;2026-11-27 15:00;30.00;0.00;2026-11-27 15:00;189.00;30.00;
+DEMO-1167;DTRK1167;Transporteur Alpha (fictif);Livrée;2026-11-26 22:45;30.00;0.00;2026-11-26 22:45;548.00;30.00;
+DEMO-1168;DTRK1168;Transporteur Alpha (fictif);Livrée;2026-11-28 00:15;30.00;0.00;2026-11-28 00:15;249.00;30.00;
+DEMO-1170;DTRK1170;Transporteur Beta (fictif);Livrée;2026-11-27 21:00;35.00;0.00;2026-11-27 21:00;598.00;35.00;
+DEMO-1171;DTRK1171;Transporteur Alpha (fictif);Livrée;2026-11-29 12:15;30.00;0.00;2026-11-29 12:15;349.00;30.00;
+DEMO-1172;DTRK1172;Transporteur Alpha (fictif);Livrée;2026-11-27 10:45;30.00;0.00;2026-11-27 10:45;249.00;30.00;
+DEMO-1174;DTRK1174;Transporteur Beta (fictif);Refusée;2026-11-29 11:00;35.00;15.00;;;50.00;oui
+DEMO-1175;DTRK1175;Transporteur Beta (fictif);Refusée;2026-11-27 11:45;35.00;15.00;;;50.00;oui
+DEMO-1176;DTRK1176;Transporteur Alpha (fictif);Livrée;2026-11-27 12:15;30.00;0.00;2026-11-27 12:15;199.00;30.00;
+DEMO-1177;DTRK1177;Transporteur Alpha (fictif);Refusée;2026-11-28 14:15;30.00;10.00;;;40.00;non
+DEMO-1178;DTRK1178;Transporteur Alpha (fictif);Livrée;2026-11-30 02:15;30.00;0.00;2026-11-30 02:15;99.00;30.00;
+DEMO-1179;DTRK1179;Transporteur Alpha (fictif);Livrée;2026-12-01 03:15;30.00;0.00;2026-12-01 03:15;249.00;30.00;
+DEMO-1180;DTRK1180;Transporteur Beta (fictif);Retour après livraison;2026-11-30 21:45;35.00;15.00;2026-11-30 21:45;299.00;50.00;oui
+DEMO-1181;DTRK1181;Transporteur Beta (fictif);Livrée;2026-12-01 23:15;35.00;0.00;2026-12-01 23:15;249.00;35.00;
+DEMO-1182;DTRK1182;Transporteur Beta (fictif);Livrée;2026-12-01 15:30;35.00;0.00;2026-12-01 15:30;798.00;35.00;
+DEMO-1183;DTRK1183;Transporteur Alpha (fictif);Retour après livraison;2026-11-30 17:00;30.00;10.00;2026-11-30 17:00;258.00;40.00;oui
+DEMO-1184;DTRK1184;Transporteur Beta (fictif);Livrée;2026-12-01 15:30;35.00;0.00;2026-12-01 15:30;129.00;35.00;
+DEMO-1185;DTRK1185;Transporteur Beta (fictif);Livrée;2026-11-30 17:00;35.00;0.00;2026-11-30 17:00;299.00;35.00;
+DEMO-1189;DTRK1189;Transporteur Alpha (fictif);Livrée;2026-12-01 20:45;30.00;0.00;2026-12-01 20:45;299.00;30.00;
+DEMO-1190;DTRK1190;Transporteur Alpha (fictif);Livrée;2026-12-01 22:45;30.00;0.00;2026-12-01 22:45;398.00;30.00;
+DEMO-1192;DTRK1192;Transporteur Alpha (fictif);Livrée;2026-12-02 20:30;30.00;0.00;2026-12-02 20:30;249.00;30.00;
+DEMO-1193;DTRK1193;Transporteur Beta (fictif);Livrée;2026-12-03 03:30;35.00;0.00;2026-12-03 03:30;249.00;35.00;
+DEMO-1194;DTRK1194;Transporteur Alpha (fictif);Livrée;2026-12-03 11:15;30.00;0.00;2026-12-03 11:15;598.00;30.00;
+DEMO-1195;DTRK1195;Transporteur Alpha (fictif);Expédiée;2026-12-01 19:30;30.00;;;;;
+DEMO-1197;DTRK1197;Transporteur Alpha (fictif);Livrée;2026-12-02 10:15;30.00;0.00;2026-12-02 10:15;399.00;30.00;
+DEMO-1198;DTRK1198;Transporteur Alpha (fictif);Retour après livraison;2026-12-02 13:15;30.00;10.00;2026-12-02 13:15;228.00;40.00;oui
+DEMO-1199;DTRK1199;Transporteur Alpha (fictif);Livrée;2026-12-03 21:30;30.00;0.00;2026-12-03 21:30;299.00;30.00;
+DEMO-1200;DTRK1200;Transporteur Beta (fictif);Livrée;2026-12-03 18:15;35.00;0.00;2026-12-03 18:15;349.00;35.00;
+DEMO-1201;DTRK1201;Transporteur Beta (fictif);Refusée;2026-12-05 02:30;35.00;15.00;;;50.00;oui
+DEMO-1202;DTRK1202;Transporteur Alpha (fictif);Livrée;2026-12-06 03:45;30.00;0.00;2026-12-06 03:45;99.00;30.00;
+DEMO-1203;DTRK1203;Transporteur Alpha (fictif);Livrée;2026-12-03 15:30;30.00;0.00;2026-12-03 15:30;399.00;30.00;
+DEMO-1204;DTRK1204;Transporteur Alpha (fictif);Livrée;2026-12-07 02:30;30.00;0.00;2026-12-07 02:30;199.00;30.00;
+DEMO-1205;DTRK1205;Transporteur Beta (fictif);Livrée;2026-12-05 16:00;35.00;0.00;2026-12-05 16:00;129.00;35.00;
+DEMO-1206;DTRK1206;Transporteur Alpha (fictif);Livrée;2026-12-06 11:00;30.00;0.00;2026-12-06 11:00;299.00;30.00;
+DEMO-1207;DTRK1207;Transporteur Beta (fictif);Livrée;2026-12-06 19:00;35.00;0.00;2026-12-06 19:00;199.00;35.00;
+DEMO-1208;DTRK1208;Transporteur Alpha (fictif);Retour après livraison;2026-12-06 02:00;30.00;10.00;2026-12-06 02:00;299.00;40.00;oui
+DEMO-1209;DTRK1209;Transporteur Alpha (fictif);Livrée;2026-12-05 20:00;30.00;0.00;2026-12-05 20:00;349.00;30.00;
+DEMO-1210;DTRK1210;Transporteur Beta (fictif);Livrée;2026-12-05 16:00;35.00;0.00;2026-12-05 16:00;189.00;35.00;
+DEMO-1211;DTRK1211;Transporteur Beta (fictif);Refusée;2026-12-05 19:30;35.00;15.00;;;50.00;oui
+DEMO-1212;DTRK1212;Transporteur Alpha (fictif);Livrée;2026-12-06 17:30;30.00;0.00;2026-12-06 17:30;99.00;30.00;
+DEMO-1213;DTRK1213;Transporteur Beta (fictif);Refusée;2026-12-05 23:15;35.00;15.00;;;50.00;oui
+DEMO-1214;DTRK1214;Transporteur Alpha (fictif);Refusée;2026-12-06 12:00;30.00;10.00;;;40.00;oui
+DEMO-1215;DTRK1215;Transporteur Alpha (fictif);Refusée;2026-12-07 15:45;30.00;10.00;;;40.00;oui
+DEMO-1216;DTRK1216;Transporteur Beta (fictif);Livrée;2026-12-08 17:00;35.00;0.00;2026-12-08 17:00;349.00;35.00;
+DEMO-1217;DTRK1217;Transporteur Beta (fictif);Livrée;2026-12-07 18:00;35.00;0.00;2026-12-07 18:00;349.00;35.00;
+DEMO-1219;DTRK1219;Transporteur Alpha (fictif);Livrée;2026-12-09 15:15;30.00;0.00;2026-12-09 15:15;189.00;30.00;
+DEMO-1220;DTRK1220;Transporteur Alpha (fictif);Livrée;2026-12-09 16:00;30.00;0.00;2026-12-09 16:00;399.00;30.00;
+DEMO-1221;DTRK1221;Transporteur Alpha (fictif);Refusée;2026-12-07 20:30;30.00;10.00;;;40.00;oui
+DEMO-1222;DTRK1222;Transporteur Beta (fictif);Livrée;2026-12-08 16:30;35.00;0.00;2026-12-08 16:30;438.00;35.00;
+DEMO-1223;DTRK1223;Transporteur Beta (fictif);Livrée;2026-12-09 20:00;35.00;0.00;2026-12-09 20:00;189.00;35.00;
+DEMO-1224;DTRK1224;Transporteur Beta (fictif);Livrée;2026-12-09 22:00;35.00;0.00;2026-12-09 22:00;349.00;35.00;
+DEMO-1225;DTRK1225;Transporteur Beta (fictif);Livrée;2026-12-10 15:00;35.00;0.00;2026-12-10 15:00;399.00;35.00;
+DEMO-1226;DTRK1226;Transporteur Beta (fictif);Livrée;2026-12-08 18:00;35.00;0.00;2026-12-08 18:00;349.00;35.00;
+DEMO-1227;DTRK1227;Transporteur Beta (fictif);Livrée;2026-12-10 21:30;35.00;0.00;2026-12-10 21:30;189.00;35.00;
+DEMO-1228;DTRK1228;Transporteur Beta (fictif);Livrée;2026-12-10 08:15;35.00;0.00;2026-12-10 08:15;548.00;35.00;
+DEMO-1229;DTRK1229;Transporteur Beta (fictif);Livrée;2026-12-09 19:30;35.00;0.00;2026-12-09 19:30;299.00;35.00;
+DEMO-1231;DTRK1231;Transporteur Alpha (fictif);Livrée;2026-12-11 01:15;30.00;0.00;2026-12-11 01:15;428.00;30.00;
+DEMO-1232;DTRK1232;Transporteur Beta (fictif);Refusée;2026-12-11 14:30;35.00;15.00;;;50.00;oui
+DEMO-1233;DTRK1233;Transporteur Beta (fictif);Refusée;2026-12-09 21:00;35.00;15.00;;;50.00;oui
+DEMO-1234;DTRK1234;Transporteur Beta (fictif);Refusée;2026-12-10 16:00;35.00;15.00;;;50.00;oui
+DEMO-1235;DTRK1235;Transporteur Beta (fictif);Livrée;2026-12-09 14:15;35.00;0.00;2026-12-09 14:15;349.00;35.00;
+DEMO-1236;DTRK1236;Transporteur Alpha (fictif);Livrée;2026-12-09 18:00;30.00;0.00;2026-12-09 18:00;189.00;30.00;
+DEMO-1237;DTRK1237;Transporteur Beta (fictif);Refusée;2026-12-11 23:45;35.00;15.00;;;50.00;oui
+DEMO-1238;DTRK1238;Transporteur Alpha (fictif);Livrée;2026-12-12 11:30;30.00;0.00;2026-12-12 11:30;228.00;30.00;
+DEMO-1239;DTRK1239;Transporteur Alpha (fictif);Livrée;2026-12-12 10:45;30.00;0.00;2026-12-12 10:45;299.00;30.00;
+DEMO-1240;DTRK1240;Transporteur Alpha (fictif);Livrée;2026-12-11 12:45;30.00;0.00;2026-12-11 12:45;588.00;30.00;
+DEMO-1241;DTRK1241;Transporteur Beta (fictif);Livrée;2026-12-10 14:00;35.00;0.00;2026-12-10 14:00;348.00;35.00;
+DEMO-1242;DTRK1242;Transporteur Alpha (fictif);Livrée;2026-12-11 21:00;30.00;0.00;2026-12-11 21:00;249.00;30.00;
+DEMO-1243;DTRK1243;Transporteur Alpha (fictif);Refusée;2026-12-10 14:30;30.00;10.00;;;40.00;oui
+DEMO-1245;DTRK1245;Transporteur Beta (fictif);Refusée;2026-12-12 13:15;35.00;15.00;;;50.00;oui
+DEMO-1246;DTRK1246;Transporteur Beta (fictif);Livrée;2026-12-12 21:30;35.00;0.00;2026-12-12 21:30;249.00;35.00;
+DEMO-1247;DTRK1247;Transporteur Alpha (fictif);Livrée;2026-12-13 01:15;30.00;0.00;2026-12-13 01:15;129.00;30.00;
+DEMO-1249;DTRK1249;Transporteur Beta (fictif);Livrée;2026-12-14 22:00;35.00;0.00;2026-12-14 22:00;249.00;35.00;
+DEMO-1250;DTRK1250;Transporteur Alpha (fictif);Livrée;2026-12-14 21:45;30.00;0.00;2026-12-14 21:45;448.00;30.00;
+DEMO-1251;DTRK1251;Transporteur Beta (fictif);Livrée;2026-12-14 13:15;35.00;0.00;2026-12-14 13:15;199.00;35.00;
+DEMO-1252;DTRK1252;Transporteur Beta (fictif);Livrée;2026-12-13 13:45;35.00;0.00;2026-12-13 13:45;548.00;35.00;
+DEMO-1253;DTRK1253;Transporteur Alpha (fictif);Livrée;2026-12-14 15:00;30.00;0.00;2026-12-14 15:00;598.00;30.00;
+DEMO-1254;DTRK1254;Transporteur Beta (fictif);Refusée;2026-12-13 18:15;35.00;15.00;;;50.00;oui
+DEMO-1255;DTRK1255;Transporteur Beta (fictif);Livrée;2026-12-14 14:45;35.00;0.00;2026-12-14 14:45;399.00;35.00;
+DEMO-1256;DTRK1256;Transporteur Alpha (fictif);Refusée;2026-12-13 20:30;30.00;10.00;;;40.00;non
+DEMO-1257;DTRK1257;Transporteur Beta (fictif);Refusée;2026-12-14 15:00;35.00;15.00;;;50.00;oui
+DEMO-1258;DTRK1258;Transporteur Alpha (fictif);Livrée;2026-12-14 12:45;30.00;0.00;2026-12-14 12:45;129.00;30.00;
+DEMO-1259;DTRK1259;Transporteur Alpha (fictif);Livrée;2026-12-16 18:45;30.00;0.00;2026-12-16 18:45;349.00;30.00;
+DEMO-1260;DTRK1260;Transporteur Alpha (fictif);Livrée;2026-12-16 14:30;30.00;0.00;2026-12-16 14:30;189.00;30.00;
+DEMO-1261;DTRK1261;Transporteur Beta (fictif);Livrée;2026-12-15 13:15;35.00;0.00;2026-12-15 13:15;199.00;35.00;
+DEMO-1262;DTRK1262;Transporteur Alpha (fictif);Refusée;2026-12-15 15:30;30.00;10.00;;;40.00;oui
+DEMO-1263;DTRK1263;Transporteur Beta (fictif);Livrée;2026-12-15 21:45;35.00;0.00;2026-12-15 21:45;258.00;35.00;
+DEMO-1264;DTRK1264;Transporteur Alpha (fictif);Refusée;2026-12-15 11:15;30.00;10.00;;;40.00;oui
+DEMO-1265;DTRK1265;Transporteur Beta (fictif);Livrée;2026-12-15 17:00;35.00;0.00;2026-12-15 17:00;199.00;35.00;
+DEMO-1266;DTRK1266;Transporteur Beta (fictif);Refusée;2026-12-16 18:15;35.00;15.00;;;50.00;oui
+DEMO-1267;DTRK1267;Transporteur Alpha (fictif);Livrée;2026-12-18 01:45;30.00;0.00;2026-12-18 01:45;129.00;30.00;
+DEMO-1269;DTRK1269;Transporteur Alpha (fictif);Livrée;2026-12-16 19:45;30.00;0.00;2026-12-16 19:45;99.00;30.00;
+DEMO-1270;DTRK1270;Transporteur Beta (fictif);Livrée;2026-12-15 20:45;35.00;0.00;2026-12-15 20:45;299.00;35.00;
+DEMO-1271;DTRK1271;Transporteur Alpha (fictif);Livrée;2026-12-16 21:30;30.00;0.00;2026-12-16 21:30;288.00;30.00;
+DEMO-1272;DTRK1272;Transporteur Beta (fictif);Livrée;2026-12-15 12:45;35.00;0.00;2026-12-15 12:45;388.00;35.00;
+DEMO-1273;DTRK1273;Transporteur Alpha (fictif);Livrée;2026-12-17 21:30;30.00;0.00;2026-12-17 21:30;129.00;30.00;
+DEMO-1274;DTRK1274;Transporteur Beta (fictif);Livrée;2026-12-17 13:00;35.00;0.00;2026-12-17 13:00;249.00;35.00;
+DEMO-1275;DTRK1275;Transporteur Beta (fictif);Livrée;2026-12-17 12:00;35.00;0.00;2026-12-17 12:00;478.00;35.00;
+DEMO-1276;DTRK1276;Transporteur Alpha (fictif);Livrée;2026-12-17 00:00;30.00;0.00;2026-12-17 00:00;348.00;30.00;
+DEMO-1277;DTRK1277;Transporteur Beta (fictif);Livrée;2026-12-18 08:30;35.00;0.00;2026-12-18 08:30;99.00;35.00;
+DEMO-1278;DTRK1278;Transporteur Alpha (fictif);Livrée;2026-12-16 17:15;30.00;0.00;2026-12-16 17:15;249.00;30.00;
+DEMO-1279;DTRK1279;Transporteur Beta (fictif);Livrée;2026-12-18 17:30;35.00;0.00;2026-12-18 17:30;399.00;35.00;
+DEMO-1280;DTRK1280;Transporteur Beta (fictif);Livrée;2026-12-18 21:30;35.00;0.00;2026-12-18 21:30;299.00;35.00;
+DEMO-1281;DTRK1281;Transporteur Alpha (fictif);Expédiée;2026-12-17 22:45;30.00;;;;;
+DEMO-1282;DTRK1282;Transporteur Alpha (fictif);Expédiée;2026-12-17 14:15;30.00;;;;;
+DEMO-1283;DTRK1283;Transporteur Alpha (fictif);Refusée;2026-12-19 01:00;30.00;10.00;;;40.00;oui
+DEMO-1284;DTRK1284;Transporteur Alpha (fictif);Livrée;2026-12-19 11:30;30.00;0.00;2026-12-19 11:30;299.00;30.00;
+DEMO-1285;DTRK1285;Transporteur Beta (fictif);Expédiée;2026-12-17 15:30;35.00;;;;;
+DEMO-1286;DTRK1286;Transporteur Alpha (fictif);Expédiée;2026-12-18 11:15;30.00;;;;;
+DEMO-1287;DTRK1287;Transporteur Beta (fictif);Expédiée;2026-12-18 21:45;35.00;;;;;
+DEMO-1288;DTRK1288;Transporteur Beta (fictif);Livrée;2026-12-18 21:15;35.00;0.00;2026-12-18 21:15;299.00;35.00;
+DEMO-1289;DTRK1289;Transporteur Alpha (fictif);Expédiée;2026-12-19 12:30;30.00;;;;;
+DEMO-1290;DTRK1290;Transporteur Alpha (fictif);Expédiée;2026-12-19 10:00;30.00;;;;;
+DEMO-1291;DTRK1291;Transporteur Beta (fictif);Expédiée;2026-12-19 22:15;35.00;;;;;
+DEMO-1292;DTRK1292;Transporteur Alpha (fictif);Expédiée;2026-12-19 09:30;30.00;;;;;
+DEMO-1293;DTRK1293;Transporteur Alpha (fictif);Livrée;2026-12-19 11:00;30.00;0.00;2026-12-19 11:00;299.00;30.00;
+DEMO-1294;DTRK1294;Transporteur Beta (fictif);Expédiée;2026-12-19 20:15;35.00;;;;;
+DEMO-1295;DTRK1295;Transporteur Alpha (fictif);Expédiée;2026-12-19 16:30;30.00;;;;;
+DEMO-1296;DTRK1296;Transporteur Beta (fictif);Expédiée;2026-12-20 10:00;35.00;;;;;
+DEMO-1300;DTRK1300;Transporteur Beta (fictif);Expédiée;2026-12-20 22:45;35.00;;;;;
+DEMO-1302;DTRK1302;Transporteur Beta (fictif);Expédiée;2026-12-21 15:00;35.00;;;;;
+DEMO-1303;DTRK1303;Transporteur Beta (fictif);Expédiée;2026-12-21 11:30;35.00;;;;;

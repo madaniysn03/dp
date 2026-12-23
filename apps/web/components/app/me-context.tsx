@@ -1,9 +1,17 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { Me } from "@/lib/types";
+import type { Me, Store } from "@/lib/types";
 
-export const MeContext = createContext<{ me: Me; reload: () => Promise<void> } | null>(null);
+export type MeContextValue = {
+  me: Me;
+  reload: () => Promise<void>;
+  /** Boutique affichée : la boutique réelle par défaut, ou l'espace de démonstration privé. */
+  activeStore: Store | undefined;
+  setActiveStoreId: (id: string) => void;
+};
+
+export const MeContext = createContext<MeContextValue | null>(null);
 
 export function useMe() {
   const ctx = useContext(MeContext);

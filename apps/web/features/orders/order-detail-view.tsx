@@ -1,7 +1,7 @@
 "use client";
 
+import { ScopedLink, useScope } from "@/lib/scope";
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -45,6 +45,7 @@ function dt(iso: string | null, tz: string) {
 }
 
 export function OrderDetailView({ store, orderId }: { store: Store; orderId: string }) {
+  const { readOnly } = useScope();
   const { data, error, reload } = useApi<OrderDetail>(`/stores/${store.id}/orders/${orderId}`);
   const [editing, setEditing] = useState(false);
   const [override, setOverride] = useState<OrderDetail | null>(null);
@@ -54,7 +55,7 @@ export function OrderDetailView({ store, orderId }: { store: Store; orderId: str
   if (!o) return <LoadingBlock label="Chargement de la commande" rows={5} />;
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-5">
-      <Link href="/app/orders" className="inline-flex items-center gap-1 text-sm text-accent hover:underline"><ArrowLeft className="size-4" aria-hidden /> Commandes</Link>
+      <ScopedLink href="/app/orders" className="inline-flex items-center gap-1 text-sm text-accent hover:underline"><ArrowLeft className="size-4" aria-hidden /> Commandes</ScopedLink>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex flex-wrap items-center gap-2 text-xl font-semibold">
@@ -65,7 +66,7 @@ export function OrderDetailView({ store, orderId }: { store: Store; orderId: str
             {o.carrier ? ` · ${o.carrier}` : ""}{o.tracking_id ? ` · suivi ${o.tracking_id}` : ""}
           </p>
         </div>
-        {!editing && <Button variant="secondary" onClick={() => setEditing(true)}>Corriger</Button>}
+        {!editing && !readOnly && <Button variant="secondary" onClick={() => setEditing(true)}>Corriger</Button>}
       </header>
 
       {!o.complete && (
@@ -150,7 +151,7 @@ export function OrderDetailView({ store, orderId }: { store: Store; orderId: str
               {o.line_items.map((l) => (
                 <tr key={l.id} className="border-t border-line">
                   <td className="px-4 py-2">
-                    <Link href={`/app/products/${l.product_id}`} className="font-medium text-accent hover:underline">{l.sku}</Link>
+                    <ScopedLink href={`/app/products/${l.product_id}`} className="font-medium text-accent hover:underline">{l.sku}</ScopedLink>
                     {l.name && <span className="block text-xs text-ink-muted">{l.name}</span>}
                   </td>
                   <td className="tabular px-4 py-2 text-right">{l.quantity}</td>

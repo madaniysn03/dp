@@ -1,7 +1,7 @@
 "use client";
 
+import { ScopedLink } from "@/lib/scope";
 import clsx from "clsx";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { PeriodPicker } from "@/components/app/period-picker";
 import { Badge } from "@/components/ui/badge";
@@ -50,7 +50,7 @@ export function ProductsView({ store }: { store: Store }) {
       {!d && !error && <LoadingBlock label="Chargement des produits" rows={5} />}
       {d && d.items.length === 0 && (
         <EmptyBlock title="Aucun produit pour l'instant.">
-          <Link href="/app/imports" className="font-medium text-accent hover:underline">Importez vos coûts produits ou vos commandes</Link>.
+          <ScopedLink href="/app/imports" className="font-medium text-accent hover:underline">Importez vos coûts produits ou vos commandes</ScopedLink>.
         </EmptyBlock>
       )}
       {d && d.items.length > 0 && (
@@ -82,7 +82,7 @@ export function ProductsView({ store }: { store: Store }) {
                   return (
                     <tr key={p.id} className="border-t border-line align-top">
                       <td className="px-3 py-2">
-                        <Link href={`/app/products/${p.id}?${q}`} className="font-medium text-accent hover:underline">{p.sku}</Link>
+                        <ScopedLink href={`/app/products/${p.id}?${q}`} className="font-medium text-accent hover:underline">{p.sku}</ScopedLink>
                         {(p.name || p.variant) && <span className="block text-xs text-ink-muted">{[p.name, p.variant].filter(Boolean).join(" · ")}</span>}
                         <span className="mt-1 flex flex-wrap gap-1">
                           {p.lines_missing_cost > 0 && <Badge tone="warning">{p.lines_missing_cost} ligne{p.lines_missing_cost > 1 ? "s" : ""} sans coût</Badge>}

@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { config } from "@/lib/config";
+import { ScopedLink, useScope } from "@/lib/scope";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { PeriodPicker } from "@/components/app/period-picker";
@@ -57,9 +58,13 @@ type Dashboard = {
 };
 
 export function DashboardView({ store }: { store: Store }) {
+  const { readOnly, publicDemo } = useScope();
   const params = useSearchParams();
   const period = periodFromParams(params, store.timezone);
-  const { data, stale, error, loading, reload } = useApi<Dashboard>(`/stores/${store.id}/dashboard?${periodQuery(period)}`);
+  const { data, stale, error, loading, reload } = useApi<Dashboard>(
+    // Le jeu fictif n'a pas d'historique avant sa période : pas de comparaison trompeuse en démo publique.
+    `/stores/${store.id}/dashboard?${periodQuery(period)}${publicDemo ? "&compare=false" : ""}`,
+  );
   const d = data ?? stale;
 
   return (
@@ -75,7 +80,7 @@ export function DashboardView({ store }: { store: Store }) {
       </header>
       {error && <ErrorBlock message={error} onRetry={reload} />}
       {!d && !error && <LoadingBlock label="Chargement du tableau de bord" rows={4} />}
-      {d && d.data_state.orders_total === 0 && <FirstSteps />}
+      {d && !readOnly && !store.is_demo && <StartChecklist d={d} />}
       {d && d.data_state.orders_total > 0 && (
         <div className={loading ? "opacity-60 transition-opacity" : undefined} aria-busy={loading}>
           <DashboardBody d={d} store={store} onChange={reload} />
@@ -85,20 +90,43 @@ export function DashboardView({ store }: { store: Store }) {
   );
 }
 
-function FirstSteps() {
+const CHECKLIST = [
+  { type: "ORDERS", label: "Commandes", help: "Export de votre boutique (une ligne par article)." },
+  { type: "PRODUCTS", label: "Coûts produits", help: "Coût d'achat unitaire par SKU." },
+  { type: "AD_SPEND", label: "Dépenses publicitaires", help: "Dépenses journalières par canal et campagne." },
+  { type: "DELIVERY", label: "Livraison", help: "Export transporteur : statuts, frais, montants collectés." },
+  { type: "SETTLEMENTS", label: "Versements", help: "Virements reçus du transporteur (trésorerie)." },
+] as const;
+
+/** Liste de démarrage : disparaît quand chaque type de fichier a été importé au moins une fois. */
+function StartChecklist({ d }: { d: Dashboard }) {
+  const done = (t: string) => Boolean(d.data_state.last_import[t]);
+  if (CHECKLIST.every((c) => done(c.type))) return null;
+  const n = CHECKLIST.filter((c) => done(c.type)).length;
   return (
     <Card className="p-6">
-      <h2 className="text-base font-semibold">Premiers pas</h2>
-      <ol className="mt-3 flex list-decimal flex-col gap-2 pl-5 text-sm text-ink-soft">
-        <li><Link href="/app/settings" className="font-medium text-accent hover:underline">Renseignez vos tarifs par défaut</Link> (transport, retour, emballage, commission).</li>
-        <li><Link href="/app/imports" className="font-medium text-accent hover:underline">Importez vos coûts produits puis vos commandes</Link>.</li>
-        <li>Importez l&apos;export de votre transporteur et vos dépenses publicitaires.</li>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-base font-semibold">Démarrage : {n}/{CHECKLIST.length} imports</h2>
+        <ScopedLink href="/app/settings" className="text-sm font-medium text-accent hover:underline">Tarifs par défaut</ScopedLink>
+      </div>
+      <p className="mt-1 text-sm text-ink-muted">Dans cet ordre de préférence. Chaque import passe par un aperçu : rien n&apos;est enregistré avant votre validation.</p>
+      <ol className="mt-4 flex flex-col divide-y divide-line">
+        {CHECKLIST.map((c, i) => (
+          <li key={c.type} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2 text-sm">
+            <span aria-hidden className={done(c.type) ? "text-positive" : "text-ink-muted"}>{done(c.type) ? "✓" : `${i + 1}.`}</span>
+            <span className="min-w-40 font-medium">{c.label}<span className="sr-only">{done(c.type) ? " : importé" : " : à faire"}</span></span>
+            <span className="flex-1 text-ink-muted">{c.help}</span>
+            <a href={`${config.apiUrl}/import-templates/${c.type}.csv`} className="text-accent hover:underline" download>Modèle CSV</a>
+            {!done(c.type) && <ScopedLink href="/app/imports" className="font-medium text-accent hover:underline">Importer</ScopedLink>}
+          </li>
+        ))}
       </ol>
     </Card>
   );
 }
 
 function DashboardBody({ d, store, onChange }: { d: Dashboard; store: Store; onChange: () => void }) {
+  const { readOnly } = useScope();
   const s = d.summary;
   const prev = d.previous?.summary;
   const alerts: React.ReactNode[] = [];
@@ -106,17 +134,17 @@ function DashboardBody({ d, store, onChange }: { d: Dashboard; store: Store; onC
   if (s.incomplete_orders > 0)
     alerts.push(
       <li key="inc">
-        <Link className="font-medium text-accent hover:underline" href={`/app/orders?${q}&incomplete=1`}>
+        <ScopedLink className="font-medium text-accent hover:underline" href={`/app/orders?${q}&incomplete=1`}>
           {s.incomplete_orders} commande{s.incomplete_orders > 1 ? "s" : ""} incomplète{s.incomplete_orders > 1 ? "s" : ""}
-        </Link>{" "}: certains coûts ou remboursements sont inconnus.
+        </ScopedLink>{" "}: certains coûts ou remboursements sont inconnus.
       </li>,
     );
   if (s.missing_product_cost_orders > 0)
     alerts.push(
       <li key="cost">
-        <Link className="font-medium text-accent hover:underline" href={`/app/products?${q}`}>
+        <ScopedLink className="font-medium text-accent hover:underline" href={`/app/products?${q}`}>
           {s.missing_product_cost_orders} commande{s.missing_product_cost_orders > 1 ? "s" : ""} sans coût produit
-        </Link>{" "}: renseignez les coûts et appliquez-les.
+        </ScopedLink>{" "}: renseignez les coûts et appliquez-les.
       </li>,
     );
   if (s.unknown_status_count > 0)
@@ -124,9 +152,9 @@ function DashboardBody({ d, store, onChange }: { d: Dashboard; store: Store; onC
   if (d.data_state.stale_shipments > 0)
     alerts.push(
       <li key="stale">
-        <Link className="font-medium text-accent hover:underline" href={`/app/orders?status=SHIPPED`}>
+        <ScopedLink className="font-medium text-accent hover:underline" href={`/app/orders?status=SHIPPED`}>
           {d.data_state.stale_shipments} expédition(s) sans nouvelles depuis plus de {d.data_state.stale_shipment_days} jours
-        </Link>.
+        </ScopedLink>.
       </li>,
     );
   if (d.invalid_orders > 0) alerts.push(<li key="inv">{d.invalid_orders} commande(s) incohérente(s) exclue(s) du calcul.</li>);
@@ -140,7 +168,7 @@ function DashboardBody({ d, store, onChange }: { d: Dashboard; store: Store; onC
           <ul className="mt-1 flex list-disc flex-col gap-1 pl-4">{alerts}</ul>
         </Alert>
       )}
-      {d.ad_coverage.state === "UNCONFIRMED" && <CoveragePrompt d={d} store={store} onDone={onChange} />}
+      {d.ad_coverage.state === "UNCONFIRMED" && !readOnly && <CoveragePrompt d={d} store={store} onDone={onChange} />}
 
       <section aria-labelledby="kpi-result">
         <h2 id="kpi-result" className="sr-only">Résultat</h2>
@@ -199,7 +227,7 @@ function DashboardBody({ d, store, onChange }: { d: Dashboard; store: Store; onC
           <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
             {Object.entries(s.status_counts).filter(([, n]) => n > 0).map(([k, n]) => (
               <li key={k} className="flex justify-between rounded-md bg-canvas px-3 py-2">
-                <Link href={`/app/orders?${q}&status=${k}`} className="text-ink-soft hover:text-accent hover:underline">{statusFr(k)}</Link>
+                <ScopedLink href={`/app/orders?${q}&status=${k}`} className="text-ink-soft hover:text-accent hover:underline">{statusFr(k)}</ScopedLink>
                 <span className="tabular font-medium">{n}</span>
               </li>
             ))}
@@ -238,7 +266,7 @@ function ProductRankCard({ title, items, q }: { title: string; items: ProductRan
       <ul className="mt-3 flex flex-col">
         {items.map((p) => (
           <li key={p.sku} className="flex items-center justify-between border-t border-line py-2 text-sm first:border-t-0">
-            <Link href={`/app/products?${q}`} className="truncate hover:text-accent hover:underline">{p.sku}</Link>
+            <ScopedLink href={`/app/products?${q}`} className="truncate hover:text-accent hover:underline">{p.sku}</ScopedLink>
             <span className="text-right">
               <MoneyText value={p.contribution_before_ads.value ?? p.contribution_before_ads.known_subtotal} signed />
               {!p.contribution_before_ads.complete && <span className="block text-xs text-warning">partiel</span>}
@@ -280,7 +308,7 @@ function CoveragePrompt({ d, store, onDone }: { d: Dashboard; store: Store; onDo
             Aucune dépense sur la période
           </Button>
         )}
-        <Link href="/app/imports" className="inline-flex h-8 items-center text-sm font-medium text-accent hover:underline">Importer des dépenses</Link>
+        <ScopedLink href="/app/imports" className="inline-flex h-8 items-center text-sm font-medium text-accent hover:underline">Importer des dépenses</ScopedLink>
       </span>
     </Alert>
   );

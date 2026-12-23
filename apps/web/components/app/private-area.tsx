@@ -10,11 +10,31 @@ import { Button } from "@/components/ui/button";
 import { api, ApiError } from "@/lib/api";
 import type { Me } from "@/lib/types";
 
-export function PrivateArea({ children }: { children: React.ReactNode }) {
+const ACTIVE_KEY = "cod.activeStoreId";
+
+function readActive(): string | null {
+  try {
+    return window.localStorage.getItem(ACTIVE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Espace connecté. `bare` : sans barre latérale (onboarding). */
+export function PrivateArea({ children, bare = false }: { children: React.ReactNode; bare?: boolean }) {
   const router = useRouter();
   const { session, loading, signOut } = useAuth();
   const [me, setMe] = useState<Me | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(() => (typeof window === "undefined" ? null : readActive()));
+  const setActiveStoreId = useCallback((id: string) => {
+    setActiveId(id);
+    try {
+      window.localStorage.setItem(ACTIVE_KEY, id);
+    } catch {
+      /* stockage indisponible : choix conservé pour la session */
+    }
+  }, []);
 
   // Chargement du profil : les setState ont lieu dans les callbacks de la promesse.
   const fetchMe = useCallback(
@@ -58,12 +78,10 @@ export function PrivateArea({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
-  const realStore = me.stores.find((s) => !s.is_demo);
+  const activeStore = me.stores.find((s) => s.id === activeId) ?? me.stores.find((s) => !s.is_demo) ?? me.stores[0];
   return (
-    <MeContext.Provider value={{ me, reload: fetchMe }}>
-      <AppShell email={me.email} storeName={realStore?.name}>
-        {children}
-      </AppShell>
+    <MeContext.Provider value={{ me, reload: fetchMe, activeStore, setActiveStoreId }}>
+      {bare ? children : <AppShell email={me.email}>{children}</AppShell>}
     </MeContext.Provider>
   );
 }

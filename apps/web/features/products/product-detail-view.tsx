@@ -1,7 +1,7 @@
 "use client";
 
+import { ScopedLink, useScope } from "@/lib/scope";
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { PeriodPicker } from "@/components/app/period-picker";
@@ -32,6 +32,7 @@ type Preview = {
 };
 
 export function ProductDetailView({ store, productId }: { store: Store; productId: string }) {
+  const { readOnly } = useScope();
   const params = useSearchParams();
   const period = periodFromParams(params, store.timezone);
   const { data, stale, error, reload } = useApi<ProductDetail>(`/stores/${store.id}/products/${productId}?${periodQuery(period)}`);
@@ -41,7 +42,7 @@ export function ProductDetailView({ store, productId }: { store: Store; productI
   const s = p.summary;
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-5">
-      <Link href={`/app/products?${periodQuery(period)}`} className="inline-flex items-center gap-1 text-sm text-accent hover:underline"><ArrowLeft className="size-4" aria-hidden /> Produits</Link>
+      <ScopedLink href={`/app/products?${periodQuery(period)}`} className="inline-flex items-center gap-1 text-sm text-accent hover:underline"><ArrowLeft className="size-4" aria-hidden /> Produits</ScopedLink>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold">{p.sku}</h1>
@@ -62,10 +63,12 @@ export function ProductDetailView({ store, productId }: { store: Store; productI
         <Alert variant="info">Aucune commande de ce produit sur la période.</Alert>
       )}
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <CostCard store={store} product={p} onChanged={reload} />
-        <ApplyCostCard store={store} product={p} onApplied={reload} />
-      </div>
+      {!readOnly && (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <CostCard store={store} product={p} onChanged={reload} />
+          <ApplyCostCard store={store} product={p} onApplied={reload} />
+        </div>
+      )}
 
       <Card className="p-0">
         <h2 className="px-5 pt-4 text-sm font-semibold">Dernières commandes (50 max.)</h2>
@@ -82,7 +85,7 @@ export function ProductDetailView({ store, productId }: { store: Store; productI
             <tbody>
               {p.orders.map((o) => (
                 <tr key={o.id} className="border-t border-line">
-                  <td className="px-4 py-2"><Link href={`/app/orders/${o.id}`} className="font-medium text-accent hover:underline">{o.external_order_id}</Link></td>
+                  <td className="px-4 py-2"><ScopedLink href={`/app/orders/${o.id}`} className="font-medium text-accent hover:underline">{o.external_order_id}</ScopedLink></td>
                   <td className="px-4 py-2"><Badge tone={STATUS_TONE[o.status]}>{STATUS_LABEL[o.status]}</Badge></td>
                   <td className="tabular px-4 py-2 text-right">{o.quantity}</td>
                   <td className="px-4 py-2 text-right"><MoneyText value={o.contribution_before_ads} signed /></td>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useMe } from "@/components/app/me-context";
 import { Alert } from "@/components/ui/alert";
@@ -95,7 +97,79 @@ export function SettingsView({ store }: { store: Store }) {
         </form>
       </Card>
       <ApplyDefaultsCard store={store} />
+      {store.is_demo && <ResetDemoCard store={store} />}
+      <DataCard store={store} />
     </div>
+  );
+}
+
+function ResetDemoCard({ store }: { store: Store }) {
+  const { reload } = useMe();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ kind: "success" | "error"; text: string } | null>(null);
+  async function reset() {
+    if (!window.confirm("Remettre la démonstration à zéro ? Vos modifications dans l'espace de démonstration seront effacées et le jeu fictif rechargé.")) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      await api(`/stores/${store.id}/demo/reset`, { method: "POST" });
+      await reload();
+      setMsg({ kind: "success", text: "Démonstration remise à zéro (jeu fictif rechargé sur les 60 derniers jours)." });
+    } catch (e) {
+      setMsg({ kind: "error", text: e instanceof ApiError ? e.message : "Erreur inattendue." });
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section id="demo"><Card className="p-6">
+      <h2 className="text-base font-semibold">Espace de démonstration</h2>
+      <p className="mt-1 text-sm text-ink-soft">Données fictives, isolées de votre boutique réelle. La remise à zéro efface vos essais et recharge le jeu d&apos;origine.</p>
+      {msg && <div className="mt-3"><Alert variant={msg.kind}>{msg.text}</Alert></div>}
+      <Button variant="secondary" className="mt-3" loading={busy} onClick={reset}>Remettre à zéro</Button>
+    </Card></section>
+  );
+}
+
+function DataCard({ store }: { store: Store }) {
+  const { me, reload, setActiveStoreId } = useMe();
+  const router = useRouter();
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function remove(e: React.FormEvent) {
+    e.preventDefault();
+    if (confirm.trim() !== store.name) {
+      setError("Saisissez exactement le nom de la boutique pour confirmer.");
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      await api(`/stores/${store.id}`, { method: "DELETE", body: { confirm_name: confirm.trim() } });
+      const other = me.stores.find((s) => s.id !== store.id);
+      if (other) setActiveStoreId(other.id);
+      await reload();
+      router.replace(other ? "/app" : "/onboarding");
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Erreur inattendue.");
+      setBusy(false);
+    }
+  }
+  return (
+    <Card className="border-negative/30 p-6">
+      <h2 className="text-base font-semibold">Données et suppression</h2>
+      <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-ink-soft">
+        <li>Aucune donnée personnelle de vos clients n&apos;est conservée : les colonnes nom, téléphone et adresse sont ignorées à l&apos;import.</li>
+        <li>Les fichiers importés ne sont pas stockés : seules les données normalisées le sont ; le fichier brut est supprimé après l&apos;aperçu.</li>
+        <li>Exportez vos données avant suppression depuis <Link href="/app/report" className="text-accent hover:underline">Rapport</Link> (commandes, produits) et <Link href="/app/cash" className="text-accent hover:underline">Trésorerie</Link>.</li>
+      </ul>
+      <form onSubmit={remove} noValidate className="mt-4 flex flex-col gap-3 rounded-lg border border-negative/30 bg-negative-soft/40 p-4">
+        <p className="text-sm"><strong>Supprimer définitivement « {store.name} »</strong> : commandes, produits, imports, dépenses, versements et historique d&apos;audit. Action irréversible.</p>
+        <Field label={`Saisissez « ${store.name} » pour confirmer`} value={confirm} error={error ?? undefined} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" />
+        <div><Button type="submit" variant="danger" loading={busy} disabled={confirm.trim() !== store.name}>Supprimer la boutique</Button></div>
+      </form>
+    </Card>
   );
 }
 

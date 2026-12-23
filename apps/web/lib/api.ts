@@ -24,17 +24,19 @@ type Options = {
   form?: FormData;
   signal?: AbortSignal;
   raw?: boolean;
+  /** Démonstration publique : sans jeton, préfixe `/public/demo`. */
+  publicDemo?: boolean;
 };
 
 /**
  * Appel à l'API authentifiée. Les montants restent des chaînes décimales :
  * le client ne convertit jamais un montant en nombre flottant ni un null en zéro.
  */
-export async function api<T>(path: string, { method = "GET", body, form, signal, raw }: Options = {}): Promise<T> {
-  const token = await getAccessToken();
+export async function api<T>(path: string, { method = "GET", body, form, signal, raw, publicDemo }: Options = {}): Promise<T> {
+  const token = publicDemo ? null : await getAccessToken();
   let res: Response;
   try {
-    res = await fetch(`${config.apiUrl}${path}`, {
+    res = await fetch(`${config.apiUrl}${publicDemo ? "/public/demo" : ""}${path}`, {
       method: form ? "POST" : method,
       signal,
       headers: {

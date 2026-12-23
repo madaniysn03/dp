@@ -1,0 +1,15 @@
+carrier;settlement_ref;settlement_date;received_amount;note
+Transporteur Alpha (fictif);DEMO-VIR-001;2026-11-01;1034.00;Versement fictif
+Transporteur Beta (fictif);DEMO-VIR-002;2026-11-01;2868.00;Versement fictif
+Transporteur Alpha (fictif);DEMO-VIR-003;2026-11-08;1631.00;Versement fictif
+Transporteur Beta (fictif);DEMO-VIR-004;2026-11-08;3327.00;Versement fictif
+Transporteur Alpha (fictif);DEMO-VIR-005;2026-11-15;3392.00;Versement fictif
+Transporteur Beta (fictif);DEMO-VIR-006;2026-11-15;2728.00;Versement fictif
+Transporteur Alpha (fictif);DEMO-VIR-007;2026-11-22;2260.00;Versement fictif
+Transporteur Beta (fictif);DEMO-VIR-008;2026-11-22;1552.00;Versement fictif
+Transporteur Alpha (fictif);DEMO-VIR-009;2026-11-29;3483.00;Versement fictif
+Transporteur Beta (fictif);DEMO-VIR-010;2026-11-29;2663.00;Versement fictif
+Transporteur Alpha (fictif);DEMO-VIR-011;2026-12-06;4329.00;Versement fictif
+Transporteur Beta (fictif);DEMO-VIR-012;2026-12-06;3236.00;Versement fictif
+Transporteur Alpha (fictif);DEMO-VIR-013;2026-12-13;3047.00;Versement fictif
+Transporteur Beta (fictif);DEMO-VIR-014;2026-12-13;3331.00;Versement fictif

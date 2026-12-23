@@ -1,7 +1,7 @@
 "use client";
 
+import { ScopedLink } from "@/lib/scope";
 import clsx from "clsx";
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { PeriodPicker } from "@/components/app/period-picker";
@@ -170,7 +170,7 @@ export function OrdersView({ store }: { store: Store }) {
                   {d.items.map((o) => (
                     <tr key={o.id} className="border-t border-line align-top hover:bg-canvas/60">
                       <td className="px-3 py-2">
-                        <Link href={`/app/orders/${o.id}`} className="font-medium text-accent hover:underline">{o.external_order_id}</Link>
+                        <ScopedLink href={`/app/orders/${o.id}`} className="font-medium text-accent hover:underline">{o.external_order_id}</ScopedLink>
                         <span className="block text-xs text-ink-muted">{o.source} · {o.units} article{o.units > 1 ? "s" : ""}</span>
                       </td>
                       <td className="whitespace-nowrap px-3 py-2">{dateTime(o.created_at, store.timezone)}</td>

@@ -6,16 +6,15 @@ import { Alert } from "@/components/ui/alert";
 import type { Store } from "@/lib/types";
 
 export function useStore(): Store | undefined {
-  const { me } = useMe();
-  return me.stores.find((s) => !s.is_demo);
+  return useMe().activeStore;
 }
 
 export function RequireStore({ children }: { children: (store: Store) => React.ReactNode }) {
   const store = useStore();
   if (!store) {
     return (
-      <Alert variant="info" title="Créez d'abord votre boutique">
-        <Link href="/app" className="font-medium text-accent hover:underline">Créer la boutique</Link>
+      <Alert variant="info" title="Aucune boutique pour l'instant">
+        <Link href="/onboarding" className="font-medium text-accent hover:underline">Créer ma boutique ou ouvrir la démonstration</Link>
       </Alert>
     );
   }

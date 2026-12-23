@@ -1,7 +1,7 @@
 "use client";
 
+import { ScopedLink } from "@/lib/scope";
 import clsx from "clsx";
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PeriodPicker } from "@/components/app/period-picker";
 import { Badge } from "@/components/ui/badge";
@@ -138,7 +138,7 @@ export function DeliveryView({ store }: { store: Store }) {
                     {qd.items.map((o) => (
                       <tr key={o.id} className="border-t border-line align-top">
                         <td className="px-3 py-2">
-                          <Link href={`/app/orders/${o.id}`} className="font-medium text-accent hover:underline">{o.external_order_id}</Link>
+                          <ScopedLink href={`/app/orders/${o.id}`} className="font-medium text-accent hover:underline">{o.external_order_id}</ScopedLink>
                           <span className="block text-xs text-ink-muted">créée le {formatDay(o.created_at.slice(0, 10))}</span>
                         </td>
                         <td className="px-3 py-2"><Badge tone={STATUS_TONE[o.status]}>{STATUS_LABEL[o.status]}</Badge></td>
